@@ -92,4 +92,5 @@
     <string name="delete_instruction">If you want to delete,press a book</string>
     <string name="desc_like_click">like click</string>
     <string name="email_thetmonaye_it_gmail_com">Email : thetmonaye.it@gmail.com</string>
+    <string name="lbl_role">Role</string>
 </resources>
