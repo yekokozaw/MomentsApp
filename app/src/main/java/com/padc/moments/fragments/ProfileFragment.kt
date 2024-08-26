@@ -200,11 +200,9 @@ class ProfileFragment : Fragment() , ProfileView {
         qrCode = userVO.qrCode
         imageUrl = userVO.imageUrl
 
-        context?.let { ctx ->
-            Glide.with(ctx)
-                .load(userVO.imageUrl)
-                .into(binding.ivProfileImageProfile)
-        }
+        Glide.with(requireContext())
+            .load(userVO.imageUrl)
+            .into(binding.ivProfileImageProfile)
     }
 
     override fun showEditProfileDialog() {
