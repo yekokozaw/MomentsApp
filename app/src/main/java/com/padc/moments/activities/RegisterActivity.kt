@@ -35,7 +35,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.padc.moments.utils.hide
 import com.padc.moments.utils.makeToast
 import com.padc.moments.utils.show
-import com.theartofdev.edmodo.cropper.CropImage
 import java.io.IOException
 import java.util.Calendar
 
@@ -64,18 +63,18 @@ class RegisterActivity : AppCompatActivity(), RegisterView {
         }
     }
 
-    private val cropActivityResultContract = object : ActivityResultContract<Any?, Uri?>() {
-        override fun createIntent(context: Context, input: Any?): Intent {
-            return CropImage.activity()
-                .setAspectRatio(14, 14)
-                .getIntent(this@RegisterActivity)
-
-        }
-
-        override fun parseResult(resultCode: Int, intent: Intent?): Uri? {
-            return CropImage.getActivityResult(intent)?.uri
-        }
-    }
+//    private val cropActivityResultContract = object : ActivityResultContract<Any?, Uri?>() {
+//        override fun createIntent(context: Context, input: Any?): Intent {
+//            return CropImage.activity()
+//                .setAspectRatio(14, 14)
+//                .getIntent(this@RegisterActivity)
+//
+//        }
+//
+//        override fun parseResult(resultCode: Int, intent: Intent?): Uri? {
+//            return CropImage.getActivityResult(intent)?.uri
+//        }
+//    }
 
     private val requestGalleryPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()) { isGranted ->
@@ -86,18 +85,18 @@ class RegisterActivity : AppCompatActivity(), RegisterView {
         }
     }
 
-    private val openGalleryLauncher = registerForActivityResult(
-        cropActivityResultContract
-    ) { result ->
-        if(result != null) {
-            val selectedImageUri: Uri = result
-            imageUri = selectedImageUri
-            binding.ivProfileImageRegister.setImageURI(selectedImageUri)
-            changeToBitmap()
-        }
-        else
-            makeToast(this,"invalid image")
-    }
+//    private val openGalleryLauncher = registerForActivityResult(
+//        cropActivityResultContract
+//    ) { result ->
+//        if(result != null) {
+//            val selectedImageUri: Uri = result
+//            imageUri = selectedImageUri
+//            binding.ivProfileImageRegister.setImageURI(selectedImageUri)
+//            changeToBitmap()
+//        }
+//        else
+//            makeToast(this,"invalid image")
+//    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -140,7 +139,7 @@ class RegisterActivity : AppCompatActivity(), RegisterView {
 
     private fun chooseImageFromGallery() {
         val galleryIntent = Intent(Intent.ACTION_PICK,MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-        openGalleryLauncher.launch(galleryIntent)
+        //openGalleryLauncher.launch(galleryIntent)
     }
 
     private fun setUpYearSpinner() {
@@ -391,7 +390,7 @@ class RegisterActivity : AppCompatActivity(), RegisterView {
 
     private fun openGallery() {
         val galleryIntent = Intent(Intent.ACTION_PICK,MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-        openGalleryLauncher.launch(galleryIntent)
+        //openGalleryLauncher.launch(galleryIntent)
     }
 
     override fun showGallery() {

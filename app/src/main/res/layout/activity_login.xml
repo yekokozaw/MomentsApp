@@ -102,7 +102,7 @@
             android:layout_marginStart="@dimen/margin_xlarge"
             android:layout_marginEnd="@dimen/margin_xlarge"
             android:fontFamily="@font/yorkie_demo_regular"
-            android:hint="something@gmail.com"
+            android:hint="@string/something_gmail_com"
             android:inputType="textEmailAddress"
             android:minHeight="48dp"
             android:textColor="@color/colorSecondaryText"

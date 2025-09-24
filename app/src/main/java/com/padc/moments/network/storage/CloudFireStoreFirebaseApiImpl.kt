@@ -184,21 +184,21 @@ object CloudFireStoreFirebaseApiImpl : CloudFireStoreFirebaseApi {
                 error?.let {
                     onFailure(it.localizedMessage ?: "Check Internet Connection")
                 } ?: run {
-                    //val userList: MutableList<UserVO> = arrayListOf()
                     val data = value?.data
-                    val id = data?.get("id") as String
-                    val name = data["name"] as String
-                    val phoneNumber = data["phone_number"] as String
-                    val email = data["email"] as String
-                    val password = data["password"] as String
-                    val birthDate = data["birth_date"] as? String ?: "_"
-                    val gender = data["gender"] as String
-                    val qrCode = data["qr_code"] as? String ?: "_"
-                    val imageUrl = data["image_url"] as? String ?: "null image"
-                    val fcmKey = data["fcm_key"].toString()
-                    val grade = data["grade"] as String
+                    //val userList: MutableList<UserVO> = arrayListOf()
+                    val id = data?.get("id") as? String ?: "defaultId" // Provide a default value or handle null appropriately
+                    val name = data?.get("name") as? String ?: "Unknown"
+                    val phoneNumber = data?.get("phone_number") as? String ?: "Unknown"
+                    val email = data?.get("email") as? String ?: "Unknown"
+                    val password = data?.get("password") as? String ?: "Unknown"
+                    val birthDate = data?.get("birth_date") as? String ?: "_"
+                    val gender = data?.get("gender") as? String ?: "Unknown"
+                    val qrCode = data?.get("qr_code") as? String ?: "_"
+                    val imageUrl = data?.get("image_url") as? String ?: "null image"
+                    val fcmKey = data?.get("fcm_key")?.toString() ?: "defaultFcmKey" // Convert to String safely
+                    val grade = data?.get("grade") as? String ?: "Unknown"
                     val user = UserVO(
-                        id,
+                        userId = id,
                         name,
                         phoneNumber,
                         email,
@@ -566,42 +566,7 @@ object CloudFireStoreFirebaseApiImpl : CloudFireStoreFirebaseApi {
         onSuccess: (moments: List<MomentVO>) -> Unit,
         onFailure: (String) -> Unit
     ) {
-        database.collection("users")
-            .document(currentUserId)
-            .collection("moments")
-            .addSnapshotListener { value, error ->
-                error?.let {
-                    onFailure(it.localizedMessage ?: "Check Internet Connection")
-                } ?: run {
-                    val momentList: MutableList<MomentVO> = arrayListOf()
-                    val documentList = value?.documents ?: arrayListOf()
-                    for (document in documentList) {
-                        val data = document.data
-                        val id = data?.get("id") as String
-                        val userId = data["user_id"] as? String ?: ""
-                        val userName = data["user_name"] as String
-                        val userProfileImage = data["user_profile_image"] as String
-                        val caption = data["caption"] as String
-                        val likes = data["likes"] as? String ?: ""
-                        val imageUrl = data["image_url"] as String
-                        val likedList = data["Liked"] as? Map<String, String> ?: emptyMap()
-                        val isBookmarked = data["is_bookmarked"] as? Boolean ?: false
-                        val moment = MomentVO(
-                            id,
-                            userId,
-                            userName,
-                            userProfileImage,
-                            caption,
-                            imageUrl,
-                            likedList,
-                            likes,
-                            isBookmarked
-                        )
-                        momentList.add(moment)
-                    }
-                    onSuccess(momentList)
-                }
-            }
+        onSuccess(listOf())
     }
 
     override fun uploadPdfFile(

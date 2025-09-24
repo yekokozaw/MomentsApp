@@ -13,13 +13,10 @@ import com.padc.moments.R
 import com.padc.moments.activities.LoginActivity
 import com.padc.moments.databinding.FragmentSettingBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.messaging.FirebaseMessaging
 import com.padc.moments.activities.RegisterActivity
 import com.padc.moments.data.models.AuthenticationModel
 import com.padc.moments.data.models.AuthenticationModelImpl
-import com.padc.moments.data.models.UserModel
-import com.padc.moments.data.models.UserModelImpl
 import com.padc.moments.databinding.DialogHelpSupportBinding
 import com.padc.moments.databinding.DialogPrivacyPolicyBinding
 import com.padc.moments.network.storage.unsubscribeFromTopic
@@ -35,7 +32,6 @@ class SettingFragment : Fragment() {
     private var mGenre : String = ""
     private var mUserId : String = ""
     private var mGrade : String = ""
-    private val mUserModel : UserModel = UserModelImpl
     private var mAuthModel : AuthenticationModel =  AuthenticationModelImpl
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -50,16 +46,16 @@ class SettingFragment : Fragment() {
 
         mUserId = mAuthModel.getUserIdFromDb()
         showToken()
-        mUserModel.getSpecificUser(
-            mUserId,
-            onSuccess = {
-                mGenre = it.gender
-                mGrade = it.grade
-                binding.tvUserId.text = it.userId
-            },
-            onFailure = {
-                makeToast(requireContext(),it)
-            })
+//        mUserModel.getSpecificUser(
+//            mUserId,
+//            onSuccess = {
+//                mGenre = it.gender
+//                mGrade = it.grade
+//                binding.tvUserId.text = it.userId
+//            },
+//            onFailure = {
+//                makeToast(requireContext(),it)
+//            })
         setUpListeners()
     }
 

@@ -1,20 +1,16 @@
 package com.padc.moments.data.models
 
 import android.content.Context
-import com.google.firebase.auth.FirebaseAuth
 import com.padc.moments.data.vos.TokenVO
 import com.padc.moments.data.vos.UserVO
 import com.padc.moments.network.auth.AuthManager
 import com.padc.moments.network.auth.FirebaseAuthManager
-import com.padc.moments.persistence.MomentDatabase
 
 object AuthenticationModelImpl : AuthenticationModel {
 
     override var mAuthManager: AuthManager = FirebaseAuthManager
-    private var mMomentDatabase : MomentDatabase? = null
 
     fun initDatabase(context: Context){
-        mMomentDatabase = MomentDatabase.getDbInstance(context)
     }
 
     override fun login(
@@ -44,19 +40,19 @@ object AuthenticationModelImpl : AuthenticationModel {
     }
 
     override fun getUserIdFromDb(): String {
-        val token = mMomentDatabase?.getDao()?.getToken()
-        return token?.userId.toString()
+        //val token = mMomentDatabase?.getDao()?.getToken()
+        return ""
     }
 
     override fun addToken(token: TokenVO) {
-        mMomentDatabase?.getDao()?.addToken(token)
+        //mMomentDatabase?.getDao()?.addToken(token)
     }
 
     override fun deleteToken() {
-        mMomentDatabase?.getDao()?.deleteToken()
+        //mMomentDatabase?.getDao()?.deleteToken()
     }
 
     override fun getToken(): TokenVO? {
-        return mMomentDatabase?.getDao()?.getToken()
+        return null
     }
 }

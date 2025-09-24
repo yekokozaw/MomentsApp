@@ -13,7 +13,7 @@
         android:layout_height="150dp"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="240dp"
-        android:scaleType="centerCrop"
+        android:scaleType="fitCenter"
         app:srcCompat="@mipmap/world_launcher" />
 
     <androidx.appcompat.widget.AppCompatTextView
@@ -56,6 +56,7 @@
             android:id="@+id/btnLoginSplash"
             android:layout_width="0dp"
             android:layout_height="@dimen/height_48dp"
+            android:contentDescription="@string/desc_login_button"
             android:layout_gravity="start"
             android:visibility="gone"
             android:layout_marginStart="@dimen/margin_medium_2"

@@ -131,6 +131,7 @@
         android:id="@+id/ivReadyImage"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:contentDescription="@string/desc_ready_icon"
         android:visibility="gone"
         android:layout_centerHorizontal="true"
         android:src="@drawable/cloud_ready"

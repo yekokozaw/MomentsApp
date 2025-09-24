@@ -25,13 +25,8 @@ class SplashActivity : AppCompatActivity() {
     }
 
     private fun isNewUser() {
-        val token = mAuthModelImpl.getToken()
-        if (token?.token?.isNotEmpty() == true){
-            startActivity(MainActivity.newIntent(this))
-            finish()
-        }else{
-            binding.btnLoginSplash.visibility = View.VISIBLE
-        }
+        startActivity(MainActivity.newIntent(this))
+        finish()
     }
 
     override fun onRestart() {

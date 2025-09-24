@@ -57,7 +57,7 @@
                 android:id="@+id/etComment"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Write a comment.."
+                android:hint="@string/write_a_comment"
                 android:textSize="@dimen/text_regular"
                 android:textColor="@color/black"/>
 

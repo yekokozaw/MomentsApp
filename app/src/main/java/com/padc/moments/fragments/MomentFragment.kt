@@ -59,7 +59,7 @@ class MomentFragment : Fragment(), MomentView {
         setUpListeners()
 
         mPresenter.getMomentType("all")
-        mPresenter.getUserData()
+        //mPresenter.getUserData()
         mPresenter.onUIReady(this)
         mPresenter.getMomentsFromUserBookmarked(mPresenter.getUserId())
     }

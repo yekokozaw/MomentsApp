@@ -33,7 +33,6 @@ import com.padc.moments.network.storage.getAccessToken
 import com.padc.moments.network.storage.sendMessageToTopic
 import com.padc.moments.utils.makeToast
 import com.padc.moments.utils.show
-import com.theartofdev.edmodo.cropper.CropImage
 import java.io.IOException
 
 class NewMomentActivity : AppCompatActivity(), NewMomentView {

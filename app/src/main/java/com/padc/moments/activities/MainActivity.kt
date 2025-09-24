@@ -74,14 +74,14 @@ class MainActivity : AppCompatActivity() {
                     switchFragment(MomentFragment())
                     true
                 }
-                R.id.nvgChat -> {
-                    switchFragment(ClassFragment.newInstance(mUserId))
-                    true
-                }
-                R.id.nvgMe -> {
-                    switchFragment(ProfileFragment())
-                    true
-                }
+//                R.id.nvgChat -> {
+//                    switchFragment(ClassFragment.newInstance(mUserId))
+//                    true
+//                }
+//                R.id.nvgMe -> {
+//                    switchFragment(ProfileFragment())
+//                    true
+//                }
                 R.id.nvgSetting -> {
                     switchFragment(SettingFragment())
                     true

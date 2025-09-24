@@ -93,4 +93,9 @@
     <string name="desc_like_click">like click</string>
     <string name="email_thetmonaye_it_gmail_com">Email : thetmonaye.it@gmail.com</string>
     <string name="lbl_role">Role</string>
+    <string name="back_arrow_button">back_arrow_button</string>
+    <string name="write_a_comment">Write a comment..</string>
+    <string name="something_gmail_com">something@gmail.com</string>
+    <string name="desc_ready_icon">ready_icon</string>
+    <string name="desc_login_button">login button</string>
 </resources>

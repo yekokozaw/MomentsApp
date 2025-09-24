@@ -25,6 +25,8 @@
                 android:layout_height="wrap_content"
                 android:clickable="true"
                 android:layout_marginStart="@dimen/margin_small"
+                android:contentDescription="@string/back_arrow_button"
+                android:focusable="true"
                 android:foreground="?android:attr/selectableItemBackgroundBorderless"
                 android:src="@drawable/baseline_arrow_back_accent_30dp"
                 android:layout_gravity="center_vertical"/>

@@ -7,17 +7,17 @@
         app:showAsAction="always"
         android:icon="@drawable/nvg_button_moments"/>
 
-    <item
-        android:id="@+id/nvgChat"
-        android:title="@string/lbl_class"
-        app:showAsAction="ifRoom"
-        android:icon="@drawable/nvg_button_chat"/>
+<!--    <item-->
+<!--        android:id="@+id/nvgChat"-->
+<!--        android:title="@string/lbl_class"-->
+<!--        app:showAsAction="ifRoom"-->
+<!--        android:icon="@drawable/nvg_button_chat"/>-->
 
-    <item
-        android:id="@+id/nvgMe"
-        android:title="@string/lbl_me"
-        app:showAsAction="ifRoom"
-        android:icon="@drawable/nvg_button_me"/>
+<!--    <item-->
+<!--        android:id="@+id/nvgMe"-->
+<!--        android:title="@string/lbl_me"-->
+<!--        app:showAsAction="ifRoom"-->
+<!--        android:icon="@drawable/nvg_button_me"/>-->
 
     <item
         android:id="@+id/nvgSetting"
