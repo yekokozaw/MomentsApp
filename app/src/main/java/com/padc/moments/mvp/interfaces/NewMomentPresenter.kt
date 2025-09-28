@@ -13,9 +13,11 @@ interface NewMomentPresenter : BasePresenter<NewMomentView> , NewMomentImageDele
     var mAuthModel: AuthenticationModel
     var mMomentModel: MomentModel
     var mUserModel: UserModel
+
     fun onTapBackButton()
 
     fun getMomentType(type : String)
+
     fun onTapCreateButton(moment: MomentVO,title: String,body: String,grade: String)
 
     fun createMomentImages(bitmap: Bitmap)
@@ -25,5 +27,6 @@ interface NewMomentPresenter : BasePresenter<NewMomentView> , NewMomentImageDele
     fun clearMomentImages()
 
     fun getTokenByGroup(group : String)
+
     fun getUserId(): String
 }

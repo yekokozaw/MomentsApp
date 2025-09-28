@@ -9,12 +9,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.padc.moments.R
-import com.padc.moments.activities.LoginActivity
 import com.padc.moments.databinding.FragmentSettingBinding
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.messaging.FirebaseMessaging
-import com.padc.moments.activities.RegisterActivity
 import com.padc.moments.data.models.AuthenticationModel
 import com.padc.moments.data.models.AuthenticationModelImpl
 import com.padc.moments.databinding.DialogHelpSupportBinding
@@ -82,34 +78,6 @@ class SettingFragment : Fragment() {
     }
 
     private fun setUpListeners(){
-        binding.rlCreateAccount.setOnClickListener {
-            if (mGenre == "teacher")
-                startActivity(RegisterActivity.newIntent(requireContext()))
-            else
-                makeToast(requireContext(),"You don't have permission")
-        }
-
-        binding.btnLogOut.setOnClickListener {
-            val dialog =
-                MaterialAlertDialogBuilder(requireActivity(), R.style.RoundedAlertDialog)
-                    .setTitle("Log Out ?")
-                    .setMessage("Are you sure to log out ?")
-                    .setCancelable(false)
-                    .setPositiveButton("Yes") { logoutDialog, _ ->
-                        logoutDialog?.dismiss()
-                        deleteUserToken()
-
-                        context?.let { ctx ->
-                            startActivity(LoginActivity.newIntent(ctx))
-                        }
-                        activity?.finish()
-                    }
-                    .setNegativeButton("Cancel") { logoutDialog, _ ->
-                        logoutDialog?.dismiss()
-                    }
-                    .create()
-            dialog.show()
-        }
 
         binding.ivCopyToken.setOnClickListener {
             val copyText = binding.etFcm.text.toString()

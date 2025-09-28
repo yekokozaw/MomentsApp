@@ -82,7 +82,7 @@ class MomentPresenterImpl : MomentPresenter , ViewModel() {
     }
 
     override fun getUserId(): String {
-        return mAuthModel.getUserIdFromDb()
+        return "null"
     }
 
     override fun addLikedToMoment(momentId: String,likes : Map<String, String>,grade: String) {

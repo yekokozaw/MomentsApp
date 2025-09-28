@@ -25,8 +25,6 @@ class CommentActivity : AppCompatActivity() {
     private lateinit var mBinding : ActivityCommentBinding
     private lateinit var mCommentAdapter : CommentAdapter
     private val mMomentModel : MomentModel = MomentModelImpl
-    private val mUserModel : UserModel = UserModelImpl
-    private lateinit var mUser : UserVO
     private val mAuthModel: AuthenticationModel = AuthenticationModelImpl
     private var mCommentCount : Int = 0
     private var mMomentId : String = ""
@@ -62,13 +60,6 @@ class CommentActivity : AppCompatActivity() {
     }
 
     private fun setUpNetworkCall() {
-        mUserModel.getSpecificUser(
-            mAuthModel.getUserIdFromDb(),
-            onSuccess = {
-                mUser = it
-            },
-            onFailure = { errorSnackBar(it) })
-
         mMomentModel.getCommentFromMoment(
             mMomentId,
             momentType,
@@ -89,6 +80,7 @@ class CommentActivity : AppCompatActivity() {
             }
         )
     }
+
     private fun setUpListeners(){
         mBinding.tlComment.setEndIconOnClickListener {
             mMomentModel.addCommentToMoment(
@@ -104,18 +96,18 @@ class CommentActivity : AppCompatActivity() {
                     Toast.makeText(this,it,Toast.LENGTH_SHORT).show()
                 }
             )
-
         }
     }
 
     private fun getCommentData() : CommentVO{
         return CommentVO(
-            userName = mUser.userName,
+            userName = "Anonymous",
             timestamp = System.currentTimeMillis(),
-            userProfileImage = mUser.imageUrl,
+            userProfileImage = "",
             comment = mBinding.etComment.text.toString()
         )
     }
+
     private fun errorSnackBar(message: String){
         val snackBar = Snackbar.make(window.decorView,message, Snackbar.LENGTH_LONG)
         snackBar.setBackgroundTint(ContextCompat.getColor(this,R.color.black))

@@ -21,20 +21,21 @@
             android:fadingEdgeLength="@dimen/margin_small">
 
             <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/appTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical|start"
                 android:layout_marginStart="@dimen/margin_medium_2"
                 android:textColor="#333333"
                 android:fontFamily="@font/yorkie_demo_semibold"
-                android:text="@string/lbl_moments"
-                android:textSize="@dimen/text_34sp" />
+                android:text="365"
+                android:textSize="30sp" />
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/btnAddMoment"
                 android:layout_width="@dimen/width_36dp"
                 android:layout_height="@dimen/height_36dp"
-                android:visibility="gone"
+                android:visibility="visible"
                 android:layout_gravity="center_vertical|end"
                 android:background="?android:selectableItemBackgroundBorderless"
                 android:layout_marginEnd="@dimen/margin_medium_2"
@@ -42,12 +43,120 @@
 
         </FrameLayout>
 
+        <!-- Contact Box Container -->
+        <LinearLayout
+            android:id="@+id/contactContainer"
+            android:layout_width="match_parent"
+            android:layout_below="@id/llActionBarChat"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:layout_marginBottom="@dimen/margin_medium"
+            android:paddingEnd="8dp"
+            android:visibility="visible"
+            android:gravity="center"
+            android:layout_marginTop="10dp"
+            android:weightSum="4">
+
+            <!-- Call -->
+            <LinearLayout
+                android:id="@+id/callBox"
+                style="@style/ContactBoxStyle"
+                android:layout_weight="1">
+
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_marginBottom="8dp"
+                    android:src="@drawable/phone_logo"
+                    android:contentDescription="Call" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Call"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp"
+                    android:textColor="#000"
+                    android:fontFamily="sans-serif-medium" />
+            </LinearLayout>
+
+            <!-- Telegram -->
+            <LinearLayout
+                android:id="@+id/telegramBox"
+                style="@style/ContactBoxStyle"
+                android:layout_weight="1">
+
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_marginBottom="8dp"
+                    android:src="@drawable/telegram_logo"
+                    android:contentDescription="Telegram" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Telegram"
+                    android:textSize="10sp"
+                    android:layout_marginTop="4dp"
+                    android:textColor="#000"
+                    android:fontFamily="sans-serif-medium" />
+            </LinearLayout>
+
+            <!-- Viber -->
+            <LinearLayout
+                android:id="@+id/viberBox"
+                style="@style/ContactBoxStyle"
+                android:layout_weight="1">
+
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_marginBottom="8dp"
+                    android:src="@drawable/viber_logo"
+                    android:contentDescription="Viber" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Viber"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp"
+                    android:textColor="#000"
+                    android:fontFamily="sans-serif-medium" />
+            </LinearLayout>
+
+            <!-- Message -->
+            <LinearLayout
+                android:id="@+id/messageBox"
+                style="@style/ContactBoxStyle"
+                android:layout_weight="1">
+
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_marginBottom="8dp"
+                    android:src="@drawable/message_logo"
+                    android:contentDescription="Message" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Message"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp"
+                    android:textColor="#000"
+                    android:fontFamily="sans-serif-medium" />
+            </LinearLayout>
+        </LinearLayout>
+
         <include
             android:id="@+id/vpMoment"
             layout="@layout/view_pod_post"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/llActionBarChat" />
+            android:layout_below="@+id/contactContainer" />
 
     </RelativeLayout>
 

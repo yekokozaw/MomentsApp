@@ -13,6 +13,7 @@ import com.google.firebase.ktx.Firebase
 import com.google.firebase.storage.FirebaseStorage
 import com.padc.moments.data.vos.BookVo
 import com.padc.moments.data.vos.CommentVO
+import com.padc.moments.data.vos.ContactVo
 import java.io.ByteArrayOutputStream
 import java.util.UUID
 
@@ -651,6 +652,33 @@ object CloudFireStoreFirebaseApiImpl : CloudFireStoreFirebaseApi {
             }
             .addOnFailureListener {
                 onFailure("Error deleting: $it")
+            }
+    }
+
+    override fun fetchShowTelegram(
+        onSuccess: (ContactVo) -> Unit,
+        onFailure: (String) -> Unit
+    ) {
+        database
+            .collection("365_settings")
+            .document("contact_options") // your actual document ID
+            .get()
+            .addOnSuccessListener { document ->
+                if (document != null && document.exists()) {
+                    try {
+                        val contactVo = document.toObject(ContactVo::class.java)
+                        if (contactVo != null) {
+                            onSuccess(contactVo)
+                        }
+                    } catch (e: Exception) {
+                        onFailure("Failed to parse ContactVo: ${e.localizedMessage}")
+                    }
+                } else {
+                    onFailure("Document does not exist")
+                }
+            }
+            .addOnFailureListener { exception ->
+                onFailure("Failed to fetch setting: ${exception.localizedMessage}")
             }
     }
 }

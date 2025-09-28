@@ -6,6 +6,8 @@
     android:layout_height="match_parent"
     android:background="#E0EDED"
     android:paddingTop="@dimen/margin_medium_3"
+    android:paddingEnd="@dimen/margin_small"
+    android:paddingStart="@dimen/margin_small"
     android:paddingBottom="@dimen/margin_medium_3"
     tools:context=".fragments.SettingFragment">
 
@@ -13,39 +15,30 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
-        <RelativeLayout
-            android:id="@+id/rlCreateAccount"
+
+        <FrameLayout
+            android:id="@+id/flProfileImage"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/margin_small"
-            android:background="@drawable/background_setting_card"
-            android:foreground="?android:attr/selectableItemBackground"
-            android:paddingStart="@dimen/margin_medium_3"
-            android:paddingTop="@dimen/margin_14dp"
-            android:paddingEnd="@dimen/margin_medium_3"
-            android:paddingBottom="@dimen/margin_14dp">
+            android:layout_height="140dp">
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/mtcUser"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_gravity="center"
+                android:layout_marginStart="@dimen/margin_medium"
+                android:layout_marginTop="@dimen/margin_large"
+                android:layout_marginBottom="@dimen/margin_large"
+                android:elevation="8dp"
+                app:cardCornerRadius="90dp">
 
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/createAccount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_centerVertical="true"
-                android:fontFamily="@font/nunito_sans_semibold"
-                android:gravity="center"
-                android:text="@string/lbl_create_account"
-                android:textColor="@color/colorPrimaryText"
-                android:textSize="@dimen/text_regular_2x"
-                tools:ignore="RelativeOverlap" />
-
-            <androidx.appcompat.widget.AppCompatImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                app:srcCompat="@drawable/baseline_arrow_forward_ios_accent_24dp" />
-
-        </RelativeLayout>
+                <ImageView
+                    android:id="@+id/ivUserImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/app_logo" />
+            </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
 
         <RelativeLayout
             android:id="@+id/rlPrivacy"
@@ -118,39 +111,6 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/margin_card_medium"
-            android:layout_marginEnd="@dimen/margin_card_medium"
-            android:background="@drawable/background_setting_card"
-            android:layout_marginTop="@dimen/margin_large"
-            android:paddingStart="@dimen/margin_medium_3"
-            android:paddingTop="@dimen/margin_14dp"
-            android:paddingEnd="@dimen/margin_medium_3"
-            android:paddingBottom="@dimen/margin_14dp">
-
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/userid"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:fontFamily="@font/nunito_sans_semibold"
-                android:text="User Id"
-                android:textColor="@color/colorPrimaryText"
-                android:textSize="@dimen/text_regular_2x"
-                tools:ignore="RelativeOverlap" />
-
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/tvUserId"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/userid"
-                android:textSize="@dimen/text_regular_2x"
-                android:textColor="@color/colorSecondaryText"
-                android:layout_marginTop="@dimen/margin_medium_2"/>
-
-        </RelativeLayout>
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_14dp"
             android:layout_marginEnd="@dimen/margin_card_medium"
             android:layout_marginStart="@dimen/margin_card_medium"
@@ -188,27 +148,6 @@
 
         </RelativeLayout>
 
-        <RelativeLayout
-            android:id="@+id/rlLogout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_14dp"
-            android:padding="@dimen/margin_14dp">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnLogOut"
-                android:layout_width="180dp"
-                android:layout_height="50dp"
-                android:layout_centerInParent="true"
-                android:backgroundTint="@color/colorLightBlue"
-                android:elevation="4dp"
-                android:textColor="@color/white"
-                android:fontFamily="@font/nunito_sans_bold"
-                android:gravity="center"
-                android:text="@string/lbl_log_out"
-                android:textSize="@dimen/text_regular_2x" />
-
-        </RelativeLayout>
     </LinearLayout>
 
 </androidx.core.widget.NestedScrollView>

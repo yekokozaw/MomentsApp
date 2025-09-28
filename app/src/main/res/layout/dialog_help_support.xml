@@ -59,7 +59,7 @@
                 android:textColor="@color/colorSecondaryText"
                 android:fontFamily="@font/dm_sans"
                 android:textSize="@dimen/text_regular_2x"
-                android:text="@string/email_thetmonaye_it_gmail_com" />
+                android:text="droidmandalay7@gmail.com" />
         </LinearLayout>
 
         <LinearLayout
@@ -80,7 +80,7 @@
                 android:textColor="@color/colorSecondaryText"
                 android:fontFamily="@font/dm_sans"
                 android:textSize="@dimen/text_regular_2x"
-                android:text="Phone: 09797588003" />
+                android:text="Phone: 09446205030" />
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton

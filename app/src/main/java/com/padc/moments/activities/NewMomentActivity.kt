@@ -111,19 +111,8 @@ class NewMomentActivity : AppCompatActivity(), NewMomentView {
 
         mPresenter.getMomentType(mGrade)
         mPresenter.onUIReady( this)
-        getTokenByGroupType()
     }
 
-    private fun getTokenByGroupType() {
-        when(mGrade){
-            "FirstYear" -> mPresenter.getTokenByGroup("first")
-            "SecondYear" -> mPresenter.getTokenByGroup("second")
-            "ThirdYear" -> mPresenter.getTokenByGroup("third")
-            "FourthYear" -> mPresenter.getTokenByGroup("fourth")
-            "FifthYear" -> mPresenter.getTokenByGroup("fifth")
-            "FinalYear" -> mPresenter.getTokenByGroup("final")
-        }
-    }
 
     private fun setUpPresenter() {
         mPresenter = ViewModelProvider(this)[NewMomentPresenterImpl::class.java]
@@ -230,7 +219,7 @@ class NewMomentActivity : AppCompatActivity(), NewMomentView {
 
     override fun finishFragment(topic: String) {
         getAccessToken(this){token ->
-            sendMessageToTopic(token,topic,userName,binding.etPostNewMoment.text.toString())
+            sendMessageToTopic(token,"bat365",userName,binding.etPostNewMoment.text.toString())
         }
         binding.progressBar.visibility = View.GONE
         Toast.makeText(this, "Successfully uploaded!", Toast.LENGTH_SHORT).show()

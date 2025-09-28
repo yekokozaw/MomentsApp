@@ -1,5 +1,8 @@
 package com.padc.moments.fragments
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -23,21 +26,24 @@ import com.google.firebase.messaging.FirebaseMessaging
 import com.padc.moments.activities.CommentActivity
 import com.padc.moments.activities.FullSizeImageActivity
 import com.padc.moments.data.vos.UserVO
+import com.padc.moments.network.storage.CloudFireStoreFirebaseApi
+import com.padc.moments.network.storage.CloudFireStoreFirebaseApiImpl
 import java.util.*
 
 class MomentFragment : Fragment(), MomentView {
 
     private lateinit var binding: FragmentMomentBinding
-
+    private val mFireStore : CloudFireStoreFirebaseApi = CloudFireStoreFirebaseApiImpl
     // Presenter
     private lateinit var mPresenter: MomentPresenter
     private val mType = "all"
     // ViewPods
     private lateinit var mViewpod: MomentViewPod
-
-    // Generals
     private var mMomentList: ArrayList<MomentVO> = arrayListOf()
     private var mBookmarkedMoments: List<MomentVO> = listOf()
+    private var mPhoneNo = "09446205030"
+    private var mTelegram = "htetlin123"
+    private var mViber = "959446205030"
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -58,10 +64,29 @@ class MomentFragment : Fragment(), MomentView {
         setUpViewPods()
         setUpListeners()
 
+        onTapCallBoxes()
         mPresenter.getMomentType("all")
-        //mPresenter.getUserData()
         mPresenter.onUIReady(this)
         mPresenter.getMomentsFromUserBookmarked(mPresenter.getUserId())
+
+        mFireStore.fetchShowTelegram(
+            onSuccess = { info ->
+                if(info.message.isNotEmpty()){
+                    binding.contactContainer.visibility = View.VISIBLE
+                    binding.appTitle.text = info.message
+                }
+                mPhoneNo = info.phoneNumber
+                mTelegram = info.telegram
+                mViber = info.viberNumber
+                if (info.showTelegram){
+                    binding.telegramBox.visibility = View.VISIBLE
+                    binding.viberBox.visibility = View.VISIBLE
+                }
+            },
+            onFailure = {
+                Toast.makeText(requireContext(), "failed to fetch contacts", Toast.LENGTH_SHORT).show()
+            }
+        )
     }
 
     private fun setUpPresenter() {
@@ -72,6 +97,55 @@ class MomentFragment : Fragment(), MomentView {
     private fun setUpViewPods() {
         mViewpod = binding.vpMoment.root
         mViewpod.setDelegate(mPresenter)
+    }
+
+    private fun onTapCallBoxes(){
+//        binding.tvContactUs.setOnClickListener {
+//            val currentTime = System.currentTimeMillis()
+//            if (currentTime - lastTapTime > resetDelay) {
+//                tapCount = 1 // Reset counter
+//            } else {
+//                tapCount++
+//            }
+//            lastTapTime = currentTime
+//
+//            if (tapCount == 5) {
+//                showPasswordDialog()
+//                tapCount = 0
+//            }
+//        }
+
+        binding.callBox.setOnClickListener {
+            val phoneIntent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$$mPhoneNo"))
+            startActivity(phoneIntent)
+        }
+
+        binding.telegramBox.setOnClickListener {
+            // Replace with your Telegram username
+            val teleIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/$mTelegram"))
+            teleIntent.setPackage("org.telegram.messenger")
+            try {
+                startActivity(teleIntent)
+            } catch (e: ActivityNotFoundException) {
+                Toast.makeText(requireContext(), "Telegram app not found", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        binding.viberBox.setOnClickListener {
+            val viberUri = Uri.parse("viber://contact?number=$mViber")
+            val viberIntent = Intent(Intent.ACTION_VIEW, viberUri)
+            try {
+                startActivity(viberIntent)
+            } catch (e: ActivityNotFoundException) {
+                Toast.makeText(requireContext(), "Viber app not found", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        binding.messageBox.setOnClickListener {
+            val messageIntent = Intent(Intent.ACTION_VIEW, Uri.parse("sms:$mPhoneNo"))
+            messageIntent.putExtra("sms_body", "Hello")
+            startActivity(messageIntent)
+        }
     }
 
     private fun setUpListeners() {

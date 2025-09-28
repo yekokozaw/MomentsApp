@@ -18,17 +18,10 @@ import com.google.android.material.snackbar.Snackbar
 import com.padc.moments.R
 import com.padc.moments.databinding.ActivityMainBinding
 import com.padc.moments.fragments.MomentFragment
-import com.padc.moments.fragments.ProfileFragment
 import com.padc.moments.fragments.SettingFragment
-import com.google.firebase.messaging.FirebaseMessaging
 import com.padc.moments.data.models.AuthenticationModel
 import com.padc.moments.data.models.AuthenticationModelImpl
-import com.padc.moments.fragments.ClassFragment
-import com.padc.moments.network.auth.AuthManager
-import com.padc.moments.network.auth.FirebaseAuthManager
 import com.padc.moments.network.storage.subscribeToTopic
-import com.padc.moments.utils.TimestampManager
-import com.padc.moments.utils.makeToast
 
 class MainActivity : AppCompatActivity() {
 
@@ -63,6 +56,7 @@ class MainActivity : AppCompatActivity() {
         setUpBottomNavigationView()
         checkAndRequestNotificationPermission()
         mUserId = mAuthModel.getUserIdFromDb()
+        subscribeToTopic("bat365")
     }
 
     private fun setUpBottomNavigationView() {

@@ -5,6 +5,7 @@ import android.icu.text.CaseMap.Title
 import android.net.Uri
 import com.padc.moments.data.vos.BookVo
 import com.padc.moments.data.vos.CommentVO
+import com.padc.moments.data.vos.ContactVo
 import com.padc.moments.data.vos.MomentVO
 import com.padc.moments.data.vos.UserVO
 import java.io.File
@@ -133,6 +134,11 @@ interface CloudFireStoreFirebaseApi {
         bookId : String,
         pdfFilePath : String,
         onSuccess: (String) -> Unit,
+        onFailure: (String) -> Unit
+    )
+
+    fun fetchShowTelegram(
+        onSuccess: (ContactVo) -> Unit,
         onFailure: (String) -> Unit
     )
 }
