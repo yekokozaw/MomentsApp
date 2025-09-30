@@ -31,7 +31,7 @@
         android:textColor="@color/dark_grey"
         android:layout_toEndOf="@id/mcvPostProfilePic"
         android:fontFamily="@font/noto_sans_bold"
-        android:text="@string/aung_thiha"
+        android:text="Admin"
         android:textSize="@dimen/text_15sp" />
 
     <androidx.appcompat.widget.AppCompatTextView

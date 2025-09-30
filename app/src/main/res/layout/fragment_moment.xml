@@ -29,7 +29,7 @@
                 android:textColor="#333333"
                 android:fontFamily="@font/yorkie_demo_semibold"
                 android:text="365"
-                android:textSize="30sp" />
+                android:textSize="24sp" />
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/btnAddMoment"

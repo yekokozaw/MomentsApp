@@ -60,8 +60,7 @@
             android:layout_gravity="start"
             android:visibility="gone"
             android:layout_marginStart="@dimen/margin_medium_2"
-            android:layout_weight="1"
-            app:srcCompat="@drawable/button_login" />
+            android:layout_weight="1" />
 
     </LinearLayout>
 

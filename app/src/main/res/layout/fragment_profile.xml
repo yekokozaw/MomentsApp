@@ -63,8 +63,7 @@
                     android:id="@+id/ivProfileImageProfile"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/jennie_kim" />
+                    android:scaleType="centerCrop" />
 
             </com.google.android.material.card.MaterialCardView>
 
@@ -77,8 +76,7 @@
                 android:layout_alignParentBottom="true"
                 android:layout_marginStart="@dimen/margin_medium_2"
                 android:layout_marginBottom="@dimen/margin_medium_2"
-                android:elevation="@dimen/margin_medium_2"
-                android:foreground="@drawable/icon_update_new_profile" />
+                android:elevation="@dimen/margin_medium_2" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tvNameProfile"
@@ -190,8 +188,7 @@
                 <androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/ivGenderGrade"
                     android:layout_width="@dimen/width_24dp"
-                    android:layout_height="@dimen/height_24dp"
-                    app:srcCompat="@drawable/graduation_cap" />
+                    android:layout_height="@dimen/height_24dp" />
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/tvGenderGrade"

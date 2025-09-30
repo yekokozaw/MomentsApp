@@ -4,11 +4,14 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.text.InputType
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.EditText
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.padc.moments.R
@@ -28,6 +31,7 @@ import com.padc.moments.activities.FullSizeImageActivity
 import com.padc.moments.data.vos.UserVO
 import com.padc.moments.network.storage.CloudFireStoreFirebaseApi
 import com.padc.moments.network.storage.CloudFireStoreFirebaseApiImpl
+import com.padc.moments.utils.SharedPreferencesHelper
 import java.util.*
 
 class MomentFragment : Fragment(), MomentView {
@@ -37,13 +41,17 @@ class MomentFragment : Fragment(), MomentView {
     // Presenter
     private lateinit var mPresenter: MomentPresenter
     private val mType = "all"
-    // ViewPods
+    private lateinit var mSharedPreferencesHelper: SharedPreferencesHelper
+    private var isAdmin = false
     private lateinit var mViewpod: MomentViewPod
     private var mMomentList: ArrayList<MomentVO> = arrayListOf()
     private var mBookmarkedMoments: List<MomentVO> = listOf()
     private var mPhoneNo = "09446205030"
     private var mTelegram = "htetlin123"
     private var mViber = "959446205030"
+    private val resetDelay = 1000L // 1 second
+    private var lastTapTime = 0L
+    private var tapCount = 0
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -55,11 +63,8 @@ class MomentFragment : Fragment(), MomentView {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        FirebaseMessaging.getInstance().token.addOnCompleteListener {
-            Log.i("NewToken",it.result)
-        }
-
+        mSharedPreferencesHelper = SharedPreferencesHelper(requireContext())
+        isAdmin = mSharedPreferencesHelper.getIsAdmin()
         setUpPresenter()
         setUpViewPods()
         setUpListeners()
@@ -100,20 +105,20 @@ class MomentFragment : Fragment(), MomentView {
     }
 
     private fun onTapCallBoxes(){
-//        binding.tvContactUs.setOnClickListener {
-//            val currentTime = System.currentTimeMillis()
-//            if (currentTime - lastTapTime > resetDelay) {
-//                tapCount = 1 // Reset counter
-//            } else {
-//                tapCount++
-//            }
-//            lastTapTime = currentTime
-//
-//            if (tapCount == 5) {
-//                showPasswordDialog()
-//                tapCount = 0
-//            }
-//        }
+        binding.appTitle.setOnClickListener {
+            val currentTime = System.currentTimeMillis()
+            if (currentTime - lastTapTime > resetDelay) {
+                tapCount = 1 // Reset counter
+            } else {
+                tapCount++
+            }
+            lastTapTime = currentTime
+
+            if (tapCount == 5) {
+                showPasswordDialog()
+                tapCount = 0
+            }
+        }
 
         binding.callBox.setOnClickListener {
             val phoneIntent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$$mPhoneNo"))
@@ -169,6 +174,35 @@ class MomentFragment : Fragment(), MomentView {
         }
         mViewpod.setNewData(mMomentList, "moment")
     }
+
+    private fun showPasswordDialog() {
+        val builder = AlertDialog.Builder(requireContext())
+        builder.setTitle("Enter Admin Password")
+
+        val input = EditText(requireContext())
+        input.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+        builder.setView(input)
+
+        builder.setPositiveButton("OK") { dialog, _ ->
+            val enteredPassword = input.text.toString()
+            if (enteredPassword == "365Mandalay#11") {
+                // Save to SharedPreferences
+                mSharedPreferencesHelper.saveAdmin()
+
+                Toast.makeText(requireContext(), "Access granted", Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(requireContext(), "Incorrect password", Toast.LENGTH_SHORT).show()
+            }
+            dialog.dismiss()
+        }
+
+        builder.setNegativeButton("Cancel") { dialog, _ ->
+            dialog.cancel()
+        }
+
+        builder.show()
+    }
+
 
     override fun navigateToImageDetails(image: String) {
         startActivity(FullSizeImageActivity.newIntent(requireContext(),image))
@@ -232,37 +266,41 @@ class MomentFragment : Fragment(), MomentView {
         mViewpod.setNewData(mMomentList, "moment")
     }
 
-    override fun showOptionDialogBox(momentId:String,momentOwnerUserId:String) {
+    override fun showOptionDialogBox(momentId: String, momentOwnerUserId: String) {
         val dialogBinding = BottomSheetDialogMomentOptionBinding.inflate(layoutInflater)
         val dialog = BottomSheetDialog(requireContext())
         dialog.setContentView(dialogBinding.root)
         dialog.setCancelable(true)
 
-        if(mPresenter.getUserId() != momentOwnerUserId) {
-            dialogBinding.btnDeleteMoment.visibility = View.GONE
-        } else {
-            dialogBinding.btnDeleteMoment.visibility = View.VISIBLE
-            dialogBinding.btnDeleteMoment.setOnClickListener {
-                val dialogDeleteBox =
-                    MaterialAlertDialogBuilder(requireActivity(), R.style.RoundedAlertDialog)
-                        .setTitle("Delete Moment ?")
-                        .setMessage("Are you sure to delete ?")
-                        .setCancelable(false)
-                        .setPositiveButton("Yes") { deleteDialog, _ ->
-                            Log.i("MomentId",momentId)
-                            mPresenter.deleteMoment(momentId,"all")
-                            deleteDialog?.dismiss()
-                            dialog.dismiss()
-                        }
-                        .setNegativeButton("Cancel") { deleteDialog, _ ->
-                            deleteDialog?.dismiss()
-                        }
-                        .create()
-                dialogDeleteBox.show()
-            }
+        // Show report button (for simulation report to admin)
+        dialogBinding.btnDeleteMoment.visibility = View.VISIBLE
+        dialogBinding.btnDeleteMoment.setOnClickListener {
+            val dialogReportBox =
+                MaterialAlertDialogBuilder(requireActivity(), R.style.RoundedAlertDialog)
+                    .setTitle("Report Moment")
+                    .setMessage("Do you want to report this moment to admin?")
+                    .setCancelable(false)
+                    .setPositiveButton("Report") { reportDialog, _ ->
+                        // --- Simulation process ---
+                        Log.i("ReportMoment", "MomentId: $momentId, OwnerId: $momentOwnerUserId")
+                        Toast.makeText(requireContext(), "Report submitted to admin!", Toast.LENGTH_SHORT).show()
+
+                        // Example: call presenter (if needed)
+                        // mPresenter.reportMoment(momentId, momentOwnerUserId, "spam")
+
+                        reportDialog?.dismiss()
+                        dialog.dismiss()
+                    }
+                    .setNegativeButton("Cancel") { reportDialog, _ ->
+                        reportDialog?.dismiss()
+                    }
+                    .create()
+            dialogReportBox.show()
         }
+
         dialog.show()
     }
+
 
     override fun showDeleteSuccessfulMessage(successfulMessage: String) {
         Toast.makeText(requireActivity(), successfulMessage, Toast.LENGTH_SHORT).show()

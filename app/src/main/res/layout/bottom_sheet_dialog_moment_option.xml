@@ -32,22 +32,21 @@
             android:layout_gravity="center_vertical"
             android:orientation="horizontal"
             android:layout_marginTop="@dimen/margin_medium"
-            android:layout_marginBottom="@dimen/margin_medium_2"
+            android:layout_marginBottom="@dimen/margin_medium"
             android:layout_marginStart="@dimen/margin_medium_2"
             android:layout_marginEnd="@dimen/margin_medium_2">
 
             <androidx.appcompat.widget.AppCompatImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
                 android:layout_marginEnd="@dimen/margin_medium_2"
-                app:srcCompat="@drawable/baseline_delete_outline_red24dp" />
+                app:srcCompat="@drawable/report" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/noto_sans_medium"
-                android:text="@string/lbl_delete_moment"
-                android:textColor="@color/colorRed"
+                android:text="Report to Admin"
                 android:textSize="@dimen/text_regular_2x"
                 tools:ignore="RelativeOverlap" />
 

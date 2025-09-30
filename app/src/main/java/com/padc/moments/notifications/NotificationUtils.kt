@@ -45,7 +45,7 @@ object NotificationUtils {
         bigTextStyle.bigText(content)
 
         return NotificationCompat.Builder(context, channelId)
-            .setSmallIcon(R.drawable.world_small_icon)
+            .setSmallIcon(R.drawable.app_logo)
             .setContentTitle(title)
             .setContentText(content)
             .setAutoCancel(true)

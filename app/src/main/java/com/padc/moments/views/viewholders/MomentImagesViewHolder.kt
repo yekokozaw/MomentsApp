@@ -19,11 +19,11 @@ class MomentImagesViewHolder(itemView: View,private val delegate: MomentItemActi
     }
 
     private fun setUpListeners(){
-        binding.ivMomentPictureMoment.setOnLongClickListener {
+        binding.ivMomentPictureMoment.setOnClickListener {
             delegate.onLongClickImage(mImage)
-            true
         }
     }
+
     fun bindNewData(image: String,itemCount:Int) {
         mImage = image
         Glide.with(itemView.context)

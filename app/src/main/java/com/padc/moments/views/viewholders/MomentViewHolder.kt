@@ -75,12 +75,14 @@ class MomentViewHolder(itemView: View,private val delegate: MomentItemActionDele
                 binding.tvLikes.text = "$likes likes"
             }
         }
-        binding.tvMomentProfileName.text = data.userName
+        if(data.userName.isNotEmpty()){
+            binding.tvMomentProfileName.text = data.userName
+        }
         binding.tvMomentCaption.text = data.caption
         binding.tvPostNumberOfComments.text = data.commentCount.toString()
         Glide.with(itemView.context)
             .load(data.userProfileImage)
-            .placeholder(R.drawable.placeholder_image)
+            .placeholder(R.drawable.app_logo)
             .into(binding.ivMomentProfilePic)
 
         //if we don't set els branch,the bug can occurred
