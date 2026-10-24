@@ -1,152 +1,163 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:paddingBottom="@dimen/margin_medium_2"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="12dp"
+    android:layout_marginTop="12dp"
+    android:layout_marginBottom="8dp"
+    app:cardBackgroundColor="@android:color/white"
+    app:cardCornerRadius="22dp"
+    app:cardElevation="5dp">
 
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/mcvPostProfilePic"
-        android:layout_width="@dimen/margin_40dp"
-        android:layout_height="@dimen/margin_40dp"
-        android:layout_marginStart="@dimen/margin_medium_2"
-        android:layout_marginTop="@dimen/margin_large"
-        app:cardCornerRadius="@dimen/margin_medium_3">
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="14dp">
 
+        <!-- PROFILE IMAGE -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/mcvPostProfilePic"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="14dp"
+            app:cardCornerRadius="22dp">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivMomentProfilePic"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                app:srcCompat="@drawable/app_logo" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- USER NAME -->
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvMomentProfileName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="16dp"
+            android:layout_toEndOf="@id/mcvPostProfilePic"
+            android:fontFamily="@font/noto_sans_bold"
+            android:text="Admin"
+            android:textColor="#111111"
+            android:textSize="15sp" />
+
+        <!-- TIME -->
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvMomentLastOnline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvMomentProfileName"
+            android:layout_marginStart="12dp"
+            android:layout_toEndOf="@id/mcvPostProfilePic"
+            android:fontFamily="@font/noto_sans_medium"
+            android:text="2 hours ago"
+            android:textColor="#888888"
+            android:textSize="12sp" />
+
+        <!-- OPTION -->
         <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/ivMomentProfilePic"
+            android:id="@+id/btnMomentOption"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="14dp"
+            app:srcCompat="@drawable/baseline_more_horiz_accent_24dp"
+            app:tint="#777777" />
+
+        <!-- CAPTION -->
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvMomentCaption"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:scaleType="centerCrop"
-            app:srcCompat="@drawable/app_logo" />
+            android:layout_height="wrap_content"
+            android:layout_below="@id/mcvPostProfilePic"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginEnd="14dp"
+            android:fontFamily="@font/noto_sans_medium"
+            android:lineSpacingExtra="2dp"
+            android:text="@string/lbl_a_machine_resembling_a_human_being_and_able_to_replicate_certain_human_movements_and_functions_automatically"
+            android:textColor="#222222"
+            android:textSize="15sp" />
 
-    </com.google.android.material.card.MaterialCardView>
+        <!-- POST IMAGE -->
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/viewPagerMomentImages"
+            android:layout_width="match_parent"
+            android:layout_height="260dp"
+            android:layout_below="@id/tvMomentCaption"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="12dp" />
 
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvMomentProfileName"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/margin_medium"
-        android:layout_marginTop="@dimen/margin_large"
-        android:textColor="@color/dark_grey"
-        android:layout_toEndOf="@id/mcvPostProfilePic"
-        android:fontFamily="@font/noto_sans_bold"
-        android:text="Admin"
-        android:textSize="@dimen/text_15sp" />
+        <!-- LIKE -->
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/btnPostFavourite"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_below="@id/viewPagerMomentImages"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="14dp"
+            android:foreground="?android:attr/selectableItemBackgroundBorderless"
+            app:srcCompat="@drawable/baseline_favorite_border_accent_24dp"
+            app:tint="#666666" />
 
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvMomentLastOnline"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/tvMomentProfileName"
-        android:layout_marginStart="@dimen/margin_medium"
-        android:layout_toEndOf="@id/mcvPostProfilePic"
-        android:fontFamily="@font/noto_sans_medium"
-        android:textColor="#999999"
-        android:textSize="@dimen/text_small" />
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvLikes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/viewPagerMomentImages"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="15dp"
+            android:layout_toEndOf="@id/btnPostFavourite"
+            android:fontFamily="@font/inter_medium"
+            android:text="2.5K"
+            android:textColor="#222222"
+            android:textSize="14sp" />
 
-    <androidx.appcompat.widget.AppCompatImageView
-        android:id="@+id/btnMomentOption"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentEnd="true"
-        app:tint="@color/colorSecondaryText"
-        android:layout_marginTop="@dimen/margin_large"
-        android:layout_marginEnd="@dimen/margin_medium_2"
-        app:srcCompat="@drawable/baseline_more_horiz_accent_24dp" />
+        <!-- COMMENT -->
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivPostComment"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_below="@id/viewPagerMomentImages"
+            android:layout_marginTop="14dp"
+            android:layout_marginEnd="6dp"
+            android:layout_toStartOf="@id/tvPostNumberOfComments"
+            android:foreground="?android:attr/selectableItemBackgroundBorderless"
+            app:srcCompat="@drawable/icon_post_comment"
+            app:tint="#666666" />
 
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvMomentCaption"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/mcvPostProfilePic"
-        android:layout_marginStart="@dimen/margin_medium_2"
-        android:layout_marginTop="@dimen/margin_card_medium_2"
-        android:layout_marginEnd="@dimen/margin_medium_2"
-        android:clickable="true"
-        android:focusable="true"
-        android:textSize="@dimen/text_regular_2x"
-        android:fontFamily="@font/noto_sans_medium"
-        android:textColor="@color/colorPrimaryText"
-        android:text="@string/lbl_a_machine_resembling_a_human_being_and_able_to_replicate_certain_human_movements_and_functions_automatically" />
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvPostNumberOfComments"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignTop="@id/ivPostComment"
+            android:layout_alignBottom="@id/ivPostComment"
+            android:layout_marginEnd="14dp"
+            android:layout_toStartOf="@id/btnMomentBookmark"
+            android:gravity="center_vertical"
+            android:text="7"
+            android:textColor="#222222"
+            android:textSize="14sp" />
 
-    <androidx.viewpager2.widget.ViewPager2
-        android:id="@+id/viewPagerMomentImages"
-        android:layout_width="match_parent"
-        android:layout_below="@+id/tvMomentCaption"
-        android:layout_marginTop="@dimen/margin_card_medium_2"
-        android:layout_height="wrap_content"/>
+        <!-- BOOKMARK -->
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/btnMomentBookmark"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_alignTop="@id/ivPostComment"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="14dp"
+            app:srcCompat="@drawable/baseline_bookmark_red_24dp" />
 
-    <androidx.appcompat.widget.AppCompatImageView
-        android:id="@+id/btnPostFavourite"
-        android:layout_width="wrap_content"
-        android:layout_below="@+id/viewPagerMomentImages"
-        android:foreground="?android:attr/selectableItemBackgroundBorderless"
-        android:clickable="true"
-        android:contentDescription="@string/desc_like_click"
-        android:layout_marginStart="@dimen/margin_medium_2"
-        android:layout_marginTop="@dimen/margin_medium_2"
-        android:layout_alignParentStart="true"
-        app:tint="@color/colorSecondaryText"
-        app:srcCompat="@drawable/baseline_favorite_border_accent_24dp"
-        android:layout_height="wrap_content"
-        android:focusable="true" />
+    </RelativeLayout>
 
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvLikes"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/margin_medium_2"
-        android:layout_below="@+id/viewPagerMomentImages"
-        android:layout_toEndOf="@+id/btnPostFavourite"
-        android:layout_marginStart="@dimen/margin_small"
-        android:textSize="@dimen/text_15sp"
-        android:textColor="@color/colorPrimaryText"
-        android:fontFamily="@font/inter_medium" />
-
-    <androidx.appcompat.widget.AppCompatImageView
-        android:id="@+id/btnMomentBookmark"
-        android:layout_width="wrap_content"
-        android:layout_below="@+id/viewPagerMomentImages"
-        android:layout_marginEnd="@dimen/margin_medium_2"
-        android:layout_marginTop="@dimen/margin_medium_2"
-        android:layout_alignParentEnd="true"
-        app:srcCompat="@drawable/baseline_bookmark_red_24dp"
-        android:layout_height="wrap_content"/>
-
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvPostNumberOfComments"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_toStartOf="@+id/btnMomentBookmark"
-        android:layout_marginTop="@dimen/margin_medium_2"
-        android:layout_below="@+id/viewPagerMomentImages"
-        android:layout_marginEnd="@dimen/margin_medium_2"
-        android:textSize="@dimen/text_15sp"
-        android:text="7"
-        android:textColor="@color/colorPrimaryText"
-        android:fontFamily="@font/inter_medium" />
-
-    <androidx.appcompat.widget.AppCompatImageView
-        android:id="@+id/ivPostComment"
-        android:layout_width="30dp"
-        android:layout_below="@+id/viewPagerMomentImages"
-        android:clickable="true"
-        android:foreground="?android:attr/selectableItemBackgroundBorderless"
-        android:layout_marginTop="@dimen/margin_card_medium_2"
-        android:layout_toStartOf="@+id/tvPostNumberOfComments"
-        android:layout_marginEnd="@dimen/margin_small"
-        app:tint="@color/colorSecondaryText"
-        app:srcCompat="@drawable/icon_post_comment"
-        android:scaleType="centerCrop"
-        android:layout_height="30dp"
-        android:focusable="true" />
-
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="5dp"
-        android:layout_marginTop="@dimen/margin_medium_2"
-        android:layout_below="@id/ivPostComment"
-        android:background="@color/colorWhiteGrey"/>
-
-</RelativeLayout>
+</com.google.android.material.card.MaterialCardView>

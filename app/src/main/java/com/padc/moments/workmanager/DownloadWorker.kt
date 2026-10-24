@@ -8,7 +8,6 @@ import androidx.work.Worker
 import androidx.work.WorkerParameters
 import java.util.UUID
 
-
 class DownloadWorker(private val context : Context, workerParams : WorkerParameters)
     : Worker(context,workerParams) {
     override fun doWork(): Result {

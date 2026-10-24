@@ -52,12 +52,12 @@ class NewMomentActivity : AppCompatActivity(), NewMomentView {
     private var userId:String = ""
     private lateinit var dialog:BottomSheetDialog
 
-    private val requestGalleryPermissionLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestPermission()) { isGranted ->
-        if (isGranted) {
-            chooseImageFromGallery()
+    private val getContent = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) {
+            imageUri = uri
+            uploadImage()
         } else {
-            showError("Permission denied")
+            makeToast(this, "No image selected")
         }
     }
 
@@ -204,9 +204,10 @@ class NewMomentActivity : AppCompatActivity(), NewMomentView {
                     chooseImageFromGallery()
                 } else {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU){
-                        requestGalleryPermissionLauncher.launch(Manifest.permission.READ_MEDIA_IMAGES)
+                        getContent.launch("image/*")
+
                     }else{
-                        requestGalleryPermissionLauncher.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
+                        getContent.launch("image/*")
                     }
                 }
         }
@@ -227,8 +228,7 @@ class NewMomentActivity : AppCompatActivity(), NewMomentView {
     }
 
     private fun chooseImageFromGallery() {
-        val galleryIntent = Intent(Intent.ACTION_PICK,MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-        openGalleryLauncher.launch(galleryIntent)
+        getContent.launch("image/*")
     }
 
     override fun showUserInformation(userList: List<UserVO>) {

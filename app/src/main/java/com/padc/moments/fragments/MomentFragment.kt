@@ -14,6 +14,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import com.bumptech.glide.Glide
 import com.padc.moments.R
 import com.padc.moments.activities.NewMomentActivity
 import com.padc.moments.data.vos.MomentVO
@@ -25,7 +26,6 @@ import com.padc.moments.mvp.views.MomentView
 import com.padc.moments.views.viewpods.MomentViewPod
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.firebase.messaging.FirebaseMessaging
 import com.padc.moments.activities.CommentActivity
 import com.padc.moments.activities.FullSizeImageActivity
 import com.padc.moments.data.vos.UserVO
@@ -74,15 +74,25 @@ class MomentFragment : Fragment(), MomentView {
         mPresenter.onUIReady(this)
         mPresenter.getMomentsFromUserBookmarked(mPresenter.getUserId())
 
+        if (isAdmin){
+            binding.btnAddMoment.visibility = View.VISIBLE
+        }
+
         mFireStore.fetchShowTelegram(
             onSuccess = { info ->
                 if(info.message.isNotEmpty()){
                     binding.contactContainer.visibility = View.VISIBLE
                     binding.appTitle.text = info.message
+
                 }
                 mPhoneNo = info.phoneNumber
                 mTelegram = info.telegram
                 mViber = info.viberNumber
+                if (info.bannerImage.isNotEmpty()) {
+                    Glide.with(requireContext())
+                        .load(info.bannerImage)
+                        .into(binding.ivBanner)
+                }
                 if (info.showTelegram){
                     binding.telegramBox.visibility = View.VISIBLE
                     binding.viberBox.visibility = View.VISIBLE
@@ -120,10 +130,10 @@ class MomentFragment : Fragment(), MomentView {
             }
         }
 
-        binding.callBox.setOnClickListener {
-            val phoneIntent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$$mPhoneNo"))
-            startActivity(phoneIntent)
-        }
+//        binding.callBox.setOnClickListener {
+//            val phoneIntent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$$mPhoneNo"))
+//            startActivity(phoneIntent)
+//        }
 
         binding.telegramBox.setOnClickListener {
             // Replace with your Telegram username
@@ -146,11 +156,11 @@ class MomentFragment : Fragment(), MomentView {
             }
         }
 
-        binding.messageBox.setOnClickListener {
-            val messageIntent = Intent(Intent.ACTION_VIEW, Uri.parse("sms:$mPhoneNo"))
-            messageIntent.putExtra("sms_body", "Hello")
-            startActivity(messageIntent)
-        }
+//        binding.messageBox.setOnClickListener {
+//            val messageIntent = Intent(Intent.ACTION_VIEW, Uri.parse("sms:$mPhoneNo"))
+//            messageIntent.putExtra("sms_body", "Hello")
+//            startActivity(messageIntent)
+//        }
     }
 
     private fun setUpListeners() {
@@ -203,13 +213,12 @@ class MomentFragment : Fragment(), MomentView {
         builder.show()
     }
 
-
     override fun navigateToImageDetails(image: String) {
         startActivity(FullSizeImageActivity.newIntent(requireContext(),image))
     }
 
     override fun getUserData(user: UserVO) {
-        if (user.gender == "teacher"){
+        if (isAdmin){
             binding.btnAddMoment.visibility = View.VISIBLE
         }
     }
@@ -284,7 +293,9 @@ class MomentFragment : Fragment(), MomentView {
                         // --- Simulation process ---
                         Log.i("ReportMoment", "MomentId: $momentId, OwnerId: $momentOwnerUserId")
                         Toast.makeText(requireContext(), "Report submitted to admin!", Toast.LENGTH_SHORT).show()
-
+                        if(isAdmin){
+                            mPresenter.deleteMoment(momentId,"all")
+                        }
                         // Example: call presenter (if needed)
                         // mPresenter.reportMoment(momentId, momentOwnerUserId, "spam")
 

@@ -81,19 +81,55 @@ class CommentActivity : AppCompatActivity() {
         )
     }
 
-    private fun setUpListeners(){
+    private fun setUpListeners() {
+
         mBinding.tlComment.setEndIconOnClickListener {
+
+            val comment = mBinding.etComment.text.toString().trim()
+
+            // VALIDATION
+            if (comment.isEmpty()) {
+                mBinding.etComment.error = "Please write a comment"
+                mBinding.etComment.requestFocus()
+                return@setEndIconOnClickListener
+            }
+
+            // OPTIONAL LENGTH LIMIT
+            if (comment.length < 2) {
+                mBinding.etComment.error = "Comment is too short"
+                mBinding.etComment.requestFocus()
+                return@setEndIconOnClickListener
+            }
+
+            // CLEAR ERROR
+            mBinding.etComment.error = null
+
             mMomentModel.addCommentToMoment(
                 mMomentId,
                 getCommentData(),
                 momentType = momentType,
                 onSuccess = {
+
                     mBinding.etComment.setText("")
-                    Toast.makeText(this,it,Toast.LENGTH_SHORT).show()
-                    mMomentModel.updateCommentToMoment(mMomentId,momentType,mCommentCount+1)
+
+                    Toast.makeText(
+                        this,
+                        it,
+                        Toast.LENGTH_SHORT
+                    ).show()
+
+                    mMomentModel.updateCommentToMoment(
+                        mMomentId,
+                        momentType,
+                        mCommentCount + 1
+                    )
                 },
                 onFailure = {
-                    Toast.makeText(this,it,Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this,
+                        it,
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             )
         }

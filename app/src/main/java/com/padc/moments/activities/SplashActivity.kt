@@ -48,8 +48,6 @@ class SplashActivity : AppCompatActivity() {
 
     private fun setUpListeners() {
 
-        binding.btnLoginSplash.setOnClickListener {
-            startActivity(LoginActivity.newIntent(this))
-        }
+
     }
 }

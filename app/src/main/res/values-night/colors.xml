@@ -4,4 +4,6 @@
     <color name="colorPrimary"></color>
     <color name="colorPrimaryText">#CDE5F0</color>
     <color name="colorSecondaryText">#7FB4E1</color>
+
+    <color name="arrowColor">#262626</color>
 </resources>

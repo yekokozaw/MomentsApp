@@ -63,19 +63,6 @@ class RegisterActivity : AppCompatActivity(), RegisterView {
         }
     }
 
-//    private val cropActivityResultContract = object : ActivityResultContract<Any?, Uri?>() {
-//        override fun createIntent(context: Context, input: Any?): Intent {
-//            return CropImage.activity()
-//                .setAspectRatio(14, 14)
-//                .getIntent(this@RegisterActivity)
-//
-//        }
-//
-//        override fun parseResult(resultCode: Int, intent: Intent?): Uri? {
-//            return CropImage.getActivityResult(intent)?.uri
-//        }
-//    }
-
     private val requestGalleryPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()) { isGranted ->
         if (isGranted) {
@@ -84,19 +71,6 @@ class RegisterActivity : AppCompatActivity(), RegisterView {
             showError("Permission denied")
         }
     }
-
-//    private val openGalleryLauncher = registerForActivityResult(
-//        cropActivityResultContract
-//    ) { result ->
-//        if(result != null) {
-//            val selectedImageUri: Uri = result
-//            imageUri = selectedImageUri
-//            binding.ivProfileImageRegister.setImageURI(selectedImageUri)
-//            changeToBitmap()
-//        }
-//        else
-//            makeToast(this,"invalid image")
-//    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -121,10 +95,9 @@ class RegisterActivity : AppCompatActivity(), RegisterView {
 
         binding.btnSignUpRegister.setOnClickListener {
             bitmap?.let { bitmapImage ->
-                if (validateInputs()){
                     binding.progressBarRegister.show()
                     mPresenter.onTapSignUpButton(getNewUserInformation(), bitmapImage)
-                }
+
             }?: showError("Please select image!")
         }
 
@@ -149,12 +122,6 @@ class RegisterActivity : AppCompatActivity(), RegisterView {
             years.add(year.toString())
         }
 
-        val adapter = ArrayAdapter(
-            this,
-            androidx.appcompat.R.layout.support_simple_spinner_dropdown_item,
-            years
-        )
-        binding.yearSpinnerRegister.adapter = adapter
     }
 
     private fun getNewUserInformation(): UserVO {
@@ -323,51 +290,6 @@ class RegisterActivity : AppCompatActivity(), RegisterView {
             } catch (e: IOException) {
                 e.printStackTrace()
             }
-        }
-    }
-
-    private fun validateInputs() : Boolean {
-        val name = binding.etNameRegister.text.toString()
-        val email = binding.etEmailRegister.text.toString()
-        val password = binding.etPasswordRegister.text.toString()
-        return when{
-            name.isEmpty() -> {
-                showError("Name require")
-                false
-            }
-            email.isEmpty() -> {
-                showError("Email require")
-                false
-            }
-            password.isEmpty() -> {
-                showError("Password require")
-                false
-            }
-            !Patterns.EMAIL_ADDRESS.matcher(email).matches() -> {
-                showError("Email is invalid")
-                false
-            }
-            gender.isEmpty() -> {
-                showError("Please select Teacher/Student")
-                false
-            }
-            grade.isEmpty() -> {
-                showError("Please fill grade!")
-                false
-            }
-            day.isEmpty() ->{
-                showError("Please select day")
-                false
-            }
-            month.isEmpty() -> {
-                showError("Please select month!")
-                false
-            }
-            year.isEmpty() ->{
-                showError("Please select year!")
-                false
-            }
-            else -> return true
         }
     }
 

@@ -28,35 +28,26 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Moments"
         tools:targetApi="31">
-        <activity
-            android:name=".activities.BookDetailsActivity"
-            android:exported="false" />
+
         <activity
             android:name=".activities.ClassDetailsActivity"
             android:exported="false" />
         <activity
             android:name=".activities.CommentActivity"
+            android:windowSoftInputMode="adjustResize"
             android:exported="false" />
         <activity
             android:name=".activities.FullSizeImageActivity"
             android:exported="true"
             android:theme="@style/Theme.CustomTransparent" />
-        <activity
-            android:name=".activities.SearchGifsActivity"
-            android:exported="false"
-            android:theme="@style/TranslucentTheme" />
-        <activity
-            android:name=".activities.ChatDetailActivity"
-            android:exported="false" />
+
         <activity
             android:name=".activities.NewMomentActivity"
             android:exported="false" />
         <activity
             android:name=".activities.RegisterActivity"
             android:exported="false" />
-        <activity
-            android:name=".activities.LoginActivity"
-            android:exported="false" />
+
         <activity
             android:name=".activities.SplashActivity"
             android:exported="true">

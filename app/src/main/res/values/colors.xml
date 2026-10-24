@@ -15,4 +15,5 @@
     <color name="colorRed">#F6002C</color>
     <color name="colorWhiteGrey">#b4b8bf</color>
     <color name="dark_grey">#333333</color>
+    <color name="arrowColor">#A2A2A2</color>
 </resources>

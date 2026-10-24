@@ -8,6 +8,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.padc.moments.databinding.FragmentSettingBinding
 import com.google.firebase.messaging.FirebaseMessaging
@@ -15,6 +16,8 @@ import com.padc.moments.data.models.AuthenticationModel
 import com.padc.moments.data.models.AuthenticationModelImpl
 import com.padc.moments.databinding.DialogHelpSupportBinding
 import com.padc.moments.databinding.DialogPrivacyPolicyBinding
+import com.padc.moments.network.storage.CloudFireStoreFirebaseApi
+import com.padc.moments.network.storage.CloudFireStoreFirebaseApiImpl
 import com.padc.moments.network.storage.unsubscribeFromTopic
 import com.padc.moments.utils.makeToast
 import kotlinx.coroutines.DelicateCoroutinesApi
@@ -25,7 +28,7 @@ import kotlinx.coroutines.launch
 class SettingFragment : Fragment() {
 
     private lateinit var binding:FragmentSettingBinding
-    private var mGenre : String = ""
+    private val mFireStore : CloudFireStoreFirebaseApi = CloudFireStoreFirebaseApiImpl
     private var mUserId : String = ""
     private var mGrade : String = ""
     private var mAuthModel : AuthenticationModel =  AuthenticationModelImpl
@@ -41,25 +44,15 @@ class SettingFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         mUserId = mAuthModel.getUserIdFromDb()
-        showToken()
-//        mUserModel.getSpecificUser(
-//            mUserId,
-//            onSuccess = {
-//                mGenre = it.gender
-//                mGrade = it.grade
-//                binding.tvUserId.text = it.userId
-//            },
-//            onFailure = {
-//                makeToast(requireContext(),it)
-//            })
+        mFireStore.fetchShowTelegram(
+            onSuccess = { info ->
+                binding.tvContactUs.text = info.contactPhone
+            },
+            onFailure = {
+                Toast.makeText(requireContext(), "failed to fetch contacts", Toast.LENGTH_SHORT).show()
+            }
+        )
         setUpListeners()
-    }
-
-    private fun showToken(){
-        FirebaseMessaging.getInstance().token.addOnCompleteListener {
-            val token = it.result
-            binding.etFcm.setText(token)
-        }
     }
 
     private fun copyToClipboard(text: String) {
@@ -80,7 +73,7 @@ class SettingFragment : Fragment() {
     private fun setUpListeners(){
 
         binding.ivCopyToken.setOnClickListener {
-            val copyText = binding.etFcm.text.toString()
+            val copyText = binding.tvContactUs.text.toString()
             copyToClipboard(copyText)
             makeToast(requireContext(),"Copied")
         }

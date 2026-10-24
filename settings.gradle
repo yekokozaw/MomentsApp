@@ -18,5 +18,5 @@ dependencyResolutionManagement {
         }
     }
 }
-rootProject.name = "Social"
+rootProject.name = "Social 365"
 include ':app'

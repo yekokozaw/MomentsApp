@@ -59,7 +59,7 @@
                 android:textColor="@color/colorSecondaryText"
                 android:fontFamily="@font/dm_sans"
                 android:textSize="@dimen/text_regular_2x"
-                android:text="droidmandalay7@gmail.com" />
+                android:text="chinlonedroid@gmail.com" />
         </LinearLayout>
 
         <LinearLayout
@@ -68,19 +68,7 @@
             android:layout_marginStart="@dimen/margin_medium_2"
             android:layout_marginTop="@dimen/margin_medium_2"
             android:orientation="horizontal">
-            <FrameLayout
-                android:layout_width="7dp"
-                android:layout_height="7dp"
-                android:layout_marginEnd="@dimen/margin_card_medium_2"
-                android:layout_gravity="center_vertical"
-                android:background="@drawable/background_circle_dot"/>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/colorSecondaryText"
-                android:fontFamily="@font/dm_sans"
-                android:textSize="@dimen/text_regular_2x"
-                android:text="Phone: 09446205030" />
+
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton

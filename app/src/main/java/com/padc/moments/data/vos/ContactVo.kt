@@ -5,5 +5,7 @@ data class ContactVo(
     var phoneNumber : String = "",
     var telegram : String = "",
     var viberNumber : String = "",
-    var message : String = ""
+    var message : String = "",
+    var contactPhone : String = "",
+    var bannerImage: String = ""
 )

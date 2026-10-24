@@ -1,153 +1,209 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#E0EDED"
-    android:paddingTop="@dimen/margin_medium_3"
-    android:paddingEnd="@dimen/margin_small"
-    android:paddingStart="@dimen/margin_small"
-    android:paddingBottom="@dimen/margin_medium_3"
+    android:fitsSystemWindows="true"
     tools:context=".fragments.SettingFragment">
 
-    <LinearLayout
+    <!-- BACKGROUND IMAGE -->
+    <ImageView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:scaleType="centerCrop"
+        android:src="@drawable/stadium_bg" />
 
-        <FrameLayout
-            android:id="@+id/flProfileImage"
-            android:layout_width="match_parent"
-            android:layout_height="140dp">
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/mtcUser"
-                android:layout_width="120dp"
-                android:layout_height="120dp"
-                android:layout_gravity="center"
-                android:layout_marginStart="@dimen/margin_medium"
-                android:layout_marginTop="@dimen/margin_large"
-                android:layout_marginBottom="@dimen/margin_large"
-                android:elevation="8dp"
-                app:cardCornerRadius="90dp">
+    <!-- DARK OVERLAY -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66000000" />
 
-                <ImageView
-                    android:id="@+id/ivUserImage"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/app_logo" />
-            </com.google.android.material.card.MaterialCardView>
-        </FrameLayout>
+    <!-- MAIN CONTENT -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingStart="10dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="24dp">
 
-        <RelativeLayout
-            android:id="@+id/rlPrivacy"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/margin_small"
-            android:background="@drawable/background_setting_card"
-            android:foreground="?android:attr/selectableItemBackground"
-            android:paddingStart="@dimen/margin_medium_3"
-            android:layout_marginTop="@dimen/margin_medium_2"
-            android:paddingTop="@dimen/margin_14dp"
-            android:paddingEnd="@dimen/margin_medium_3"
-            android:paddingBottom="@dimen/margin_14dp">
+            android:orientation="vertical">
 
-            <androidx.appcompat.widget.AppCompatTextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_centerVertical="true"
-                android:fontFamily="@font/nunito_sans_semibold"
-                android:gravity="center"
-                android:text="@string/lbl_privacy"
-                android:textColor="@color/colorPrimaryText"
-                android:textSize="@dimen/text_regular_2x"
-                tools:ignore="RelativeOverlap" />
+            <!-- PROFILE -->
+            <FrameLayout
+                android:id="@+id/flProfileImage"
+                android:layout_width="match_parent"
+                android:layout_height="160dp">
 
-            <androidx.appcompat.widget.AppCompatImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                app:srcCompat="@drawable/baseline_arrow_forward_ios_accent_24dp" />
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/mtcUser"
+                    android:layout_width="120dp"
+                    android:layout_height="120dp"
+                    android:layout_gravity="center"
+                    app:cardCornerRadius="60dp"
+                    app:cardElevation="8dp">
 
-        </RelativeLayout>
+                    <ImageView
+                        android:id="@+id/ivUserImage"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/app_logo" />
 
-        <RelativeLayout
-            android:id="@+id/rlHelpAndSupport"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_14dp"
-            android:layout_marginHorizontal="@dimen/margin_small"
-            android:background="@drawable/background_setting_card"
-            android:foreground="?android:attr/selectableItemBackground"
-            android:paddingStart="@dimen/margin_medium_3"
-            android:paddingTop="@dimen/margin_14dp"
-            android:paddingEnd="@dimen/margin_medium_3"
-            android:paddingBottom="@dimen/margin_14dp">
+                </com.google.android.material.card.MaterialCardView>
 
-            <androidx.appcompat.widget.AppCompatTextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_centerVertical="true"
-                android:fontFamily="@font/nunito_sans_semibold"
-                android:gravity="center"
-                android:text="@string/lbl_help_amp_feedback"
-                android:textColor="@color/colorPrimaryText"
-                android:textSize="@dimen/text_regular_2x"
-                tools:ignore="RelativeOverlap" />
+            </FrameLayout>
 
-            <androidx.appcompat.widget.AppCompatImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                app:srcCompat="@drawable/baseline_arrow_forward_ios_accent_24dp" />
-
-        </RelativeLayout>
-
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_14dp"
-            android:layout_marginEnd="@dimen/margin_card_medium"
-            android:layout_marginStart="@dimen/margin_card_medium"
-            android:background="@drawable/background_setting_card"
-            android:paddingStart="@dimen/margin_medium_3"
-            android:paddingTop="@dimen/margin_14dp"
-            android:paddingEnd="@dimen/margin_medium_3"
-            android:paddingBottom="@dimen/margin_14dp">
-
+            <!-- APP NAME -->
             <TextView
-                android:id="@+id/tvfcm"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/lbl_fcm_key"
-                android:textStyle="bold"
-                android:layout_marginBottom="@dimen/margin_medium"
-                android:textColor="@color/colorSecondaryText"/>
-
-            <ImageView
-                android:id="@+id/ivCopyToken"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:src="@drawable/copy_clipboard"
-                android:layout_toEndOf="@id/tvfcm"
-                android:contentDescription="@string/content_copy_clipboard"
-                android:layout_marginStart="@dimen/margin_medium_2"/>
-
-            <androidx.appcompat.widget.AppCompatEditText
-                android:id="@+id/etFcm"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/tvfcm"
-                android:focusable="false"
-                android:backgroundTint="@color/white" />
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="24dp"
+                android:fontFamily="@font/dm_sans"
+                android:gravity="center"
+                android:text="ဘတ် 365 Community"
+                android:textColor="@android:color/white"
+                android:textSize="26sp"
+                android:textStyle="bold" />
 
-        </RelativeLayout>
+            <!-- PRIVACY -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/rlPrivacy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="4dp">
 
-    </LinearLayout>
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    android:padding="18dp">
 
-</androidx.core.widget.NestedScrollView>
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/nunito_sans_semibold"
+                        android:text="@string/lbl_privacy"
+                        android:textColor="#111111"
+                        android:textSize="16sp" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_alignParentEnd="true"
+                        app:srcCompat="@drawable/baseline_arrow_forward_ios_accent_24dp"
+                        app:tint="#777777" />
+
+                </RelativeLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- HELP -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/rlHelpAndSupport"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="4dp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    android:padding="18dp">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/nunito_sans_semibold"
+                        android:text="@string/lbl_help_amp_feedback"
+                        android:textColor="#111111"
+                        android:textSize="16sp" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_alignParentEnd="true"
+                        app:srcCompat="@drawable/baseline_arrow_forward_ios_accent_24dp"
+                        app:tint="#777777" />
+
+                </RelativeLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- CONTACT -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="4dp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:id="@+id/tvfcm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Contact Us"
+                        android:textColor="#777777"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:id="@+id/ivCopyToken"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginStart="10dp"
+                        android:layout_toEndOf="@id/tvfcm"
+                        android:src="@drawable/copy_clipboard" />
+
+                    <TextView
+                        android:id="@+id/tvContactUs"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/tvfcm"
+                        android:layout_marginTop="10dp"
+                        android:fontFamily="@font/dm_sans"
+                        android:text="09889898984"
+                        android:textColor="#111111"
+                        android:textSize="16sp" />
+
+                </RelativeLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ABOUT -->
+            <TextView
+                android:id="@+id/tvAboutApp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:gravity="center"
+                android:padding="10dp"
+                android:text="Connect, share, and grow together with our community. We're here to make every moments meaningful."
+                android:textColor="#EEEEEE"
+                android:textSize="15sp" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</FrameLayout>

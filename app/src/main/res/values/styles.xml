@@ -11,6 +11,11 @@
         <item name="android:statusBarColor">@color/colorPrimary</item>
     </style>
 
+    <style name="BottomNavText">
+        <item name="android:textSize">10sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
     <style name="RoundedAlertDialog" parent="ThemeOverlay.MaterialComponents.Dialog">
         <item name="shapeAppearanceOverlay">@style/DialogRoundedCorner</item>
         <item name="materialAlertDialogTitleTextStyle">@style/AlertDialogCustomTitle</item>
