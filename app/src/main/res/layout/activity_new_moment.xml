@@ -1,154 +1,178 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".activities.NewMomentActivity">
+    android:orientation="vertical"
+    android:background="@color/community_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="6dp"
+        android:paddingEnd="16dp"
+        android:gravity="center_vertical"
+        android:minHeight="72dp">
+
+        <ImageButton
+            android:id="@+id/btnBackNewMoment"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/composer_close"
+            app:tint="@color/community_ink"
+            app:srcCompat="@drawable/baseline_close_accent_24dp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:id="@+id/composerTitle"
+            android:text="@string/composer_title"
+            android:textSize="21sp"
+            android:textColor="@color/community_ink"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnCreateNewMoment"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingStart="22dp" android:paddingEnd="22dp"
+            android:background="@drawable/post_publish"
+            android:stateListAnimator="@null"
+            android:text="@string/composer_publish"
+            android:textAllCaps="false"
+            android:textColor="@android:color/white"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:paddingStart="14dp" android:paddingEnd="14dp"
+        android:paddingBottom="16dp">
 
-        <RelativeLayout
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/community_surface"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp">
 
-            <FrameLayout
-                android:id="@+id/actionBarNewMoment"
-                android:layout_width="match_parent"
-                tools:context=".fragments.MomentFragment"
-                android:layout_height="?attr/actionBarSize">
-
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/btnBackNewMoment"
-                    android:layout_width="@dimen/width_30dp"
-                    android:layout_height="@dimen/height_30dp"
-                    android:layout_gravity="start|center_vertical"
-                    android:layout_marginStart="@dimen/margin_medium_2"
-                    android:tint="@color/colorSecondaryText"
-                    android:scaleType="centerCrop"
-                    app:srcCompat="@drawable/baseline_close_accent_24dp" />
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:fontFamily="@font/yorkie_demo_semibold"
-                    android:text="@string/lbl_new_moment"
-                    android:textColor="@color/colorPrimaryText"
-                    android:textSize="@dimen/text_heading_1x" />
-
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/btnCreateNewMoment"
-                    android:layout_width="60dp"
-                    android:layout_height="32dp"
-                    android:layout_gravity="end|center_vertical"
-                    android:layout_marginEnd="@dimen/margin_medium_2"
-                    android:scaleType="centerCrop"
-                    app:srcCompat="@drawable/button_create" />
-
-            </FrameLayout>
-
-            <ProgressBar
-                android:id="@+id/progressBar"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:visibility="gone"
-                android:layout_below="@id/actionBarNewMoment"/>
             <LinearLayout
-                android:id="@+id/llProfilePicNewMoment"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/actionBarNewMoment"
-                android:layout_marginStart="@dimen/margin_medium_3"
-                android:layout_marginEnd="@dimen/margin_medium_3"
-                android:layout_marginTop="@dimen/margin_large"
-                android:orientation="horizontal">
+                android:orientation="vertical"
+                android:padding="18dp">
 
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/mcvProfilePicNewMoment"
-                    android:layout_width="@dimen/margin_50dp"
-                    android:layout_height="@dimen/margin_50dp"
-                    app:cardCornerRadius="@dimen/margin_25dp">
-
-                    <androidx.appcompat.widget.AppCompatImageView
-                        android:id="@+id/ivProfileImageNewMoment"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:scaleType="centerCrop"
-                        app:srcCompat="@drawable/my_profile" />
-
-                </com.google.android.material.card.MaterialCardView>
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/tvUserNameNewMoment"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
-                    android:layout_marginStart="@dimen/margin_card_medium_2"
-                    android:fontFamily="@font/noto_sans_bold"
-                    android:text="@string/aung_thiha"
-                    android:textColor="@color/colorPrimaryText"
-                    android:textSize="@dimen/text_regular_2x_n" />
+                    android:gravity="center_vertical">
 
-            </LinearLayout>
+                    <ImageView
+                        android:id="@+id/ivProfileImageNewMoment"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/app_logo" />
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilPostNewMoment"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/llProfilePicNewMoment"
-                android:layout_marginStart="@dimen/margin_card_medium"
-                android:layout_marginTop="@dimen/margin_medium_2"
-                android:layout_marginEnd="@dimen/margin_medium_3"
-                app:boxBackgroundColor="@color/colorPrimary"
-                app:boxBackgroundMode="none"
-                app:hintEnabled="false"
-                app:hintTextColor="@android:color/transparent">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
 
-                <com.google.android.material.textfield.TextInputEditText
+                        <TextView
+                            android:id="@+id/tvUserNameNewMoment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/composer_admin"
+                            android:textColor="@color/community_ink"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/composer_public"
+                            android:textSize="13sp"
+                            android:textColor="@color/community_muted" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <EditText
                     android:id="@+id/etPostNewMoment"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:autoLink="web|phone|email"
-                    android:fontFamily="@font/noto_sans"
+                    android:layout_weight="1"
+                    android:layout_marginTop="18dp" android:layout_marginBottom="18dp"
+                    android:minHeight="160dp"
+                    android:background="@null"
                     android:gravity="top|start"
-                    android:textAlignment="viewStart"
-                    android:hint="@string/lbl_what_s_on_your_mind"
-                    android:linksClickable="true"
-                    android:textColor="@color/colorPrimaryText"
-                    android:textColorHint="@color/colorSecondaryText"
-                    android:textCursorDrawable="@null"
-                    android:textSize="@dimen/text_regular_2x_n" />
+                    android:hint="@string/composer_hint"
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:lineSpacingExtra="4dp"
+                    android:textColor="@color/community_ink"
+                    android:textColorHint="@color/community_muted"
+                    android:textSize="18sp" />
 
-            </com.google.android.material.textfield.TextInputLayout>
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/community_background" />
 
-        </RelativeLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="12dp">
 
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/composer_photos"
+                        android:textColor="@color/community_ink"
+                        android:textStyle="bold"
+                        android:textSize="15sp" />
+
+                    <ProgressBar
+                        android:id="@+id/progressBar"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_marginEnd="8dp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/uploadStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:accessibilityLiveRegion="polite"
+                        android:textColor="@color/community_muted"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvBackground"
+                    android:layout_width="match_parent"
+                    android:layout_height="84dp"
+                    android:overScrollMode="never" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:id="@+id/composerNote"
+                    android:text="@string/composer_notification"
+                    android:textColor="@color/community_muted"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
     </androidx.core.widget.NestedScrollView>
-
-    <ImageView
-        android:id="@+id/ivReadyImage"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:contentDescription="@string/desc_ready_icon"
-        android:visibility="gone"
-        android:layout_centerHorizontal="true"
-        android:src="@drawable/cloud_ready"
-        android:layout_above="@id/rvBackground"/>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvBackground"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_marginTop="@dimen/margin_medium_3"
-        android:layout_marginBottom="@dimen/margin_medium_3"
-        android:layout_marginStart="@dimen/margin_medium"
-        android:clipToPadding="false"
-        tools:ignore="SpeakableTextPresentCheck"
-        tools:itemCount="3"
-        tools:listitem="@layout/view_holder_new_moment_background_list" />
-
-</RelativeLayout>
+</LinearLayout>

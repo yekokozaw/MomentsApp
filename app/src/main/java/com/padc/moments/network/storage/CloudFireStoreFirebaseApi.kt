@@ -1,9 +1,10 @@
 package com.padc.moments.network.storage
 
+import com.padc.moments.data.vos.PostEdit
+import com.google.android.gms.tasks.Task
+
 import android.graphics.Bitmap
 import android.icu.text.CaseMap.Title
-import android.net.Uri
-import com.padc.moments.data.vos.BookVo
 import com.padc.moments.data.vos.CommentVO
 import com.padc.moments.data.vos.ContactVo
 import com.padc.moments.data.vos.MomentVO
@@ -45,6 +46,8 @@ interface CloudFireStoreFirebaseApi {
         onFailure: (String) -> Unit
     )
 
+    fun updatePost(feed: String, edit: PostEdit, changes: Map<String, String>): Task<Boolean>
+
     fun createMoment(moment: MomentVO, grade: String)
 
     fun deleteMoment(
@@ -56,9 +59,7 @@ interface CloudFireStoreFirebaseApi {
 
     fun updateAndUploadMomentImage(bitmap: Bitmap,onSuccess: (String) -> Unit,onFailure: (String) -> Unit)
 
-    fun getMomentImages(): String
 
-    fun clearMomentImages()
     fun getMoments(
         momentType: String,
         onSuccess: (moments: List<MomentVO>) -> Unit,
@@ -71,20 +72,13 @@ interface CloudFireStoreFirebaseApi {
         onSuccess: (moment : MomentVO) -> Unit,
         onFailure: (String) -> Unit
     )
-    fun createContact(scannerId: String, qrExporterId: String, contact: UserVO)
-
-    fun getContacts(
-        scannerId: String,
-        onSuccess: (users: List<UserVO>) -> Unit,
-        onFailure: (String) -> Unit
-    )
     fun getTokenByGroup(
         group: String,
         onSuccess: (tokens: List<String>) -> Unit,
         onFailure: (String) -> Unit
     )
 
-    fun addLikedToMoment(momentId: String, likes: Map<String, String>, grade: String)
+    fun setMomentLike(momentId: String, grade: String, userId: String, userName: String, liked: Boolean, onFailure: (String) -> Unit)
 
     fun getCommentFromMoment(
         momentId: String,
@@ -101,10 +95,12 @@ interface CloudFireStoreFirebaseApi {
         onFailure: (String) -> Unit
     )
 
-    fun updateCommentToMoment(
+    fun deleteComment(
         momentId: String,
         momentType: String,
-        commentSize : Int
+        commentId: String,
+        onSuccess: () -> Unit,
+        onFailure: () -> Unit
     )
 
     fun addMomentToUserBookmarked(currentUserId: String, moment: MomentVO)
@@ -114,26 +110,6 @@ interface CloudFireStoreFirebaseApi {
     fun getMomentsFromUserBookmarked(
         currentUserId: String,
         onSuccess: (moments: List<MomentVO>) -> Unit,
-        onFailure: (String) -> Unit
-    )
-
-    fun uploadPdfFile(
-        id : String,
-        title: String,
-        fileUri : Uri,
-        onSuccess: (String) -> Unit,
-        onFailure: (String) -> Unit
-    )
-
-    fun getPdfBooks(
-        onSuccess: (books : List<BookVo>) -> Unit,
-        onFailure: (String) -> Unit
-    )
-
-    fun deleteBook(
-        bookId : String,
-        pdfFilePath : String,
-        onSuccess: (String) -> Unit,
         onFailure: (String) -> Unit
     )
 

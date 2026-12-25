@@ -3,7 +3,11 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <color name="colorPrimary">#F9F9F9</color>
+    <color name="community_background">#EAF0F7</color>
+    <color name="community_surface">#FFFFFF</color>
+    <color name="community_ink">#162B40</color>
+    <color name="community_muted">#526177</color>
+    <color name="colorPrimary">@color/community_background</color>
     <color name="colorPrimaryDark">#000000</color>
     <color name="colorPrimaryLight">#888888</color>
     <color name="colorPrimaryLight_2">#999999</color>

@@ -1,8 +1,9 @@
 package com.padc.moments.data.models
 
+import com.padc.moments.data.vos.PostEdit
+import com.google.android.gms.tasks.Task
+
 import android.graphics.Bitmap
-import android.net.Uri
-import com.padc.moments.data.vos.BookVo
 import com.padc.moments.data.vos.CommentVO
 import com.padc.moments.data.vos.MomentVO
 import com.padc.moments.network.storage.CloudFireStoreFirebaseApi
@@ -10,6 +11,8 @@ import java.io.File
 
 interface MomentModel {
     var mFirebaseApi: CloudFireStoreFirebaseApi
+
+    fun updatePost(feed: String, edit: PostEdit, changes: Map<String, String>): Task<Boolean>
 
     fun createMoment(moment: MomentVO,grade : String)
 
@@ -30,10 +33,12 @@ interface MomentModel {
         onFailure: (String) -> Unit
     )
 
-    fun updateCommentToMoment(
+    fun deleteComment(
         momentId: String,
         momentType: String,
-        commentSize : Int
+        commentId: String,
+        onSuccess: () -> Unit,
+        onFailure: () -> Unit
     )
 
     fun getCommentFromMoment(
@@ -42,9 +47,7 @@ interface MomentModel {
         onSuccess: (comments: List<CommentVO>) -> Unit,
         onFailure: (String) -> Unit
     )
-    fun getMomentImages(): String
 
-    fun clearMomentImages()
 
     fun getMoments(
         type : String,
@@ -59,7 +62,7 @@ interface MomentModel {
         onFailure: (String) -> Unit
     )
 
-    fun addLikedToMoment(momentId: String,likes : Map<String, String>,grade: String)
+    fun setMomentLike(momentId: String, grade: String, userId: String, userName: String, liked: Boolean, onFailure: (String) -> Unit)
 
     fun addMomentToUserBookmarked(currentUserId:String,moment: MomentVO)
 
@@ -71,23 +74,4 @@ interface MomentModel {
         onFailure: (String) -> Unit
     )
 
-    fun getPdfBooks(
-        onSuccess: (books : List<BookVo>) -> Unit,
-        onFailure: (String) -> Unit
-    )
-
-    fun uploadPdfFile(
-        id : String,
-        title: String,
-        fileUri : Uri,
-        onSuccess: (String) -> Unit,
-        onFailure: (String) -> Unit
-    )
-
-    fun deleteBook(
-        bookId : String,
-        pdfFilePath : String,
-        onSuccess: (String) -> Unit,
-        onFailure: (String) -> Unit
-    )
 }

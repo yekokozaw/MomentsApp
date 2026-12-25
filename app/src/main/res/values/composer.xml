@@ -1,0 +1,21 @@
+<resources>
+    <string name="composer_title">New post</string>
+    <string name="composer_publish">Publish</string>
+    <string name="composer_close">Close editor</string>
+    <string name="composer_admin">Sport 365 Admin</string>
+    <string name="composer_public">Public post</string>
+    <string name="composer_hint">Write an update for your fans\u2026</string>
+    <string name="composer_photos">Photos</string>
+    <string name="composer_add">Add photo</string>
+    <string name="composer_ready">Uploaded</string>
+    <string name="composer_uploading">Uploading\u2026</string>
+    <string name="composer_notification">Publishing also notifies subscribers.</string>
+    <string name="composer_failed">Could not upload the photo. Please try again.</string>
+    <string name="edit_post_title">Edit post</string>
+    <string name="edit_post_save">Save</string>
+    <string name="edit_post_note">Editing this post will not notify subscribers again.</string>
+    <string name="edit_post_success">Post updated</string>
+    <string name="edit_post_failed">Could not save changes. Check your connection and try again.</string>
+    <string name="edit_post_changed">This post changed or was deleted. Reopen it from the feed.</string>
+    <string name="remove_post_photo">Remove photo</string>
+</resources>

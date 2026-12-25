@@ -1,7 +1,6 @@
 package com.padc.moments
 
 import android.app.Application
-import com.padc.moments.data.models.AuthenticationModelImpl
 import com.padc.moments.utils.TimestampManager
 
 class Moments : Application() {
@@ -10,6 +9,5 @@ class Moments : Application() {
     override fun onCreate() {
         super.onCreate()
         mTimeStampManager = TimestampManager(applicationContext)
-        AuthenticationModelImpl.initDatabase(applicationContext)
     }
 }

@@ -10,14 +10,11 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.snackbar.Snackbar
 import com.padc.moments.R
 import com.padc.moments.adapters.CommentAdapter
-import com.padc.moments.data.models.AuthenticationModel
-import com.padc.moments.data.models.AuthenticationModelImpl
 import com.padc.moments.data.models.MomentModel
 import com.padc.moments.data.models.MomentModelImpl
-import com.padc.moments.data.models.UserModel
-import com.padc.moments.data.models.UserModelImpl
 import com.padc.moments.data.vos.CommentVO
-import com.padc.moments.data.vos.UserVO
+import com.padc.moments.utils.SharedPreferencesHelper
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.padc.moments.databinding.ActivityCommentBinding
 
 class CommentActivity : AppCompatActivity() {
@@ -25,8 +22,7 @@ class CommentActivity : AppCompatActivity() {
     private lateinit var mBinding : ActivityCommentBinding
     private lateinit var mCommentAdapter : CommentAdapter
     private val mMomentModel : MomentModel = MomentModelImpl
-    private val mAuthModel: AuthenticationModel = AuthenticationModelImpl
-    private var mCommentCount : Int = 0
+    private val preferences by lazy { SharedPreferencesHelper(this) }
     private var mMomentId : String = ""
     private var momentType : String = ""
 
@@ -54,7 +50,7 @@ class CommentActivity : AppCompatActivity() {
     }
 
     private fun setUpRecyclerView(){
-        mCommentAdapter = CommentAdapter()
+        mCommentAdapter = CommentAdapter(if (preferences.getIsAdmin()) ::confirmDelete else null)
         mBinding.rvComments.adapter = mCommentAdapter
         mBinding.rvComments.layoutManager = LinearLayoutManager(this,LinearLayoutManager.VERTICAL,false)
     }
@@ -69,79 +65,70 @@ class CommentActivity : AppCompatActivity() {
             onFailure = { Toast.makeText(this,it,Toast.LENGTH_SHORT).show() }
         )
 
-        mMomentModel.getSingleMoment(
-            momentType = momentType,
-            momentId = mMomentId,
-            onSuccess = {
-                mCommentCount = it.commentCount
-            },
-            onFailure = {
-
-            }
-        )
     }
 
+    private fun confirmDelete(comment: CommentVO) {
+        if (!preferences.getIsAdmin() || comment.documentId.isBlank()) return
+        val preview = if (comment.comment.length > 240) comment.comment.take(240) + "\u2026" else comment.comment
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.delete_comment_title)
+            .setMessage(getString(R.string.delete_comment_prompt, preview))
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.delete_comment) { _, _ ->
+                if (!preferences.getIsAdmin()) return@setPositiveButton
+                mMomentModel.deleteComment(
+                    mMomentId, momentType, comment.documentId,
+                    onSuccess = {
+                        Toast.makeText(applicationContext, R.string.comment_deleted, Toast.LENGTH_SHORT).show()
+                    },
+                    onFailure = {
+                        if (!isFinishing && !isDestroyed) errorSnackBar(getString(R.string.comment_delete_failed))
+                    }
+                )
+            }
+            .show()
+    }
+
+
     private fun setUpListeners() {
-
-        mBinding.tlComment.setEndIconOnClickListener {
-
-            val comment = mBinding.etComment.text.toString().trim()
-
-            // VALIDATION
-            if (comment.isEmpty()) {
-                mBinding.etComment.error = "Please write a comment"
-                mBinding.etComment.requestFocus()
-                return@setEndIconOnClickListener
+        mBinding.btnSendComment.setOnClickListener {
+            val input = mBinding.etComment
+            val draft = input.text.toString()
+            val text = draft.trim()
+            if (text.isEmpty()) {
+                input.error = getString(R.string.comment_required)
+                input.requestFocus()
+                return@setOnClickListener
             }
 
-            // OPTIONAL LENGTH LIMIT
-            if (comment.length < 2) {
-                mBinding.etComment.error = "Comment is too short"
-                mBinding.etComment.requestFocus()
-                return@setEndIconOnClickListener
-            }
-
-            // CLEAR ERROR
-            mBinding.etComment.error = null
-
+            input.error = null
+            setSending(true)
             mMomentModel.addCommentToMoment(
                 mMomentId,
-                getCommentData(),
+                CommentVO(
+                    userName = "Anonymous",
+                    timestamp = System.currentTimeMillis(),
+                    comment = text
+                ),
                 momentType = momentType,
                 onSuccess = {
-
-                    mBinding.etComment.setText("")
-
-                    Toast.makeText(
-                        this,
-                        it,
-                        Toast.LENGTH_SHORT
-                    ).show()
-
-                    mMomentModel.updateCommentToMoment(
-                        mMomentId,
-                        momentType,
-                        mCommentCount + 1
-                    )
+                    setSending(false)
+                    if (input.text.toString() == draft) input.text.clear()
+                    if (mCommentAdapter.itemCount > 0) {
+                        mBinding.rvComments.scrollToPosition(mCommentAdapter.itemCount - 1)
+                    }
                 },
                 onFailure = {
-                    Toast.makeText(
-                        this,
-                        it,
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    setSending(false)
+                    errorSnackBar(it)
                 }
             )
         }
     }
 
-    private fun getCommentData() : CommentVO{
-        return CommentVO(
-            userName = "Anonymous",
-            timestamp = System.currentTimeMillis(),
-            userProfileImage = "",
-            comment = mBinding.etComment.text.toString()
-        )
+    private fun setSending(sending: Boolean) {
+        mBinding.btnSendComment.isEnabled = !sending
+        mBinding.btnSendComment.alpha = if (sending) 0.5f else 1f
     }
 
     private fun errorSnackBar(message: String){

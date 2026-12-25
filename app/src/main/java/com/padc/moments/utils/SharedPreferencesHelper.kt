@@ -23,4 +23,12 @@ class SharedPreferencesHelper(context: Context) {
         val userId = sharedPreferences.getBoolean(ADMIN, false)
         return  userId
     }
+
+    fun feedIdentity(): String {
+        val key = "guest_feed_id"
+        sharedPreferences.getString(key, null)?.let { return it }
+        return java.util.UUID.randomUUID().toString().also {
+            sharedPreferences.edit().putString(key, it).apply()
+        }
+    }
 }

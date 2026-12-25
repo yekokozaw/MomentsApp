@@ -31,37 +31,13 @@
         android:id="@+id/tvLabelOneSplash"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_above="@+id/llButtonSplash"
+        android:layout_alignParentBottom="true"
         android:layout_marginTop="@dimen/margin_small"
         android:layout_centerHorizontal="true"
-        android:layout_marginBottom="@dimen/margin_50dp"
+        android:layout_marginBottom="150dp"
         android:text="@string/splash_lbl_1"
         android:textColor="@color/colorSecondaryText"
         android:textSize="@dimen/text_small"
         app:fontFamily="@font/dm_sans" />
-
-    <LinearLayout
-        android:id="@+id/llButtonSplash"
-        android:layout_width="@dimen/width_300dp"
-        android:layout_height="wrap_content"
-        android:visibility="visible"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:layout_marginBottom="@dimen/margin_100dp"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:weightSum="2">
-
-        <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/btnLoginSplash"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/height_48dp"
-            android:contentDescription="@string/desc_login_button"
-            android:layout_gravity="start"
-            android:visibility="gone"
-            android:layout_marginStart="@dimen/margin_medium_2"
-            android:layout_weight="1" />
-
-    </LinearLayout>
 
 </RelativeLayout>

@@ -7,16 +7,28 @@
 
     <com.google.android.material.card.MaterialCardView
         android:layout_width="wrap_content"
-        app:cardCornerRadius="@dimen/margin_medium_3"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        app:cardBackgroundColor="@color/community_background"
         android:layout_height="wrap_content">
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/ivImageNewMoment"
-            android:layout_width="108dp"
-            android:layout_height="108dp"
-            android:scaleType="centerCrop"
-            app:srcCompat="@drawable/background_new_moment" />
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:scaleType="centerCrop" />
 
     </com.google.android.material.card.MaterialCardView>
 
+    <ImageButton
+        android:id="@+id/removePhoto"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="end|top"
+        android:background="@drawable/bg_send_button"
+        android:contentDescription="@string/remove_post_photo"
+        android:padding="10dp"
+        android:visibility="gone"
+        app:srcCompat="@drawable/baseline_close_accent_24dp"
+        app:tint="@android:color/white" />
 </FrameLayout>

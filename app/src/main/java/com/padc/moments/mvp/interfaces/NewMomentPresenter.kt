@@ -1,7 +1,8 @@
 package com.padc.moments.mvp.interfaces
 
 import android.graphics.Bitmap
-import com.padc.moments.data.models.AuthenticationModel
+import androidx.lifecycle.LiveData
+import com.padc.moments.data.vos.PostEdit
 import com.padc.moments.data.models.MomentModel
 import com.padc.moments.data.models.UserModel
 import com.padc.moments.data.vos.MomentVO
@@ -10,7 +11,6 @@ import com.padc.moments.mvp.views.NewMomentView
 
 interface NewMomentPresenter : BasePresenter<NewMomentView> , NewMomentImageDelegate {
 
-    var mAuthModel: AuthenticationModel
     var mMomentModel: MomentModel
     var mUserModel: UserModel
 
@@ -22,11 +22,16 @@ interface NewMomentPresenter : BasePresenter<NewMomentView> , NewMomentImageDele
 
     fun createMomentImages(bitmap: Bitmap)
 
-    fun getMomentImages(): String
+    fun initializePhotos(urls: List<String>)
+    fun removePhoto(index: Int)
+    fun saveEdit(edit: PostEdit, caption: String)
+    val saveState: LiveData<PostSaveState>
 
-    fun clearMomentImages()
+    val uploadedPhotos: List<String>
+    val uploading: Boolean
 
     fun getTokenByGroup(group : String)
 
-    fun getUserId(): String
 }
+
+enum class PostSaveState { READY, SAVING, SAVED, CONFLICT, FAILED }

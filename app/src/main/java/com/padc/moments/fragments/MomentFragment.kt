@@ -5,7 +5,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.text.InputType
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,19 +12,17 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
 import com.padc.moments.R
 import com.padc.moments.activities.NewMomentActivity
 import com.padc.moments.data.vos.MomentVO
-import com.padc.moments.databinding.BottomSheetDialogMomentOptionBinding
 import com.padc.moments.databinding.FragmentMomentBinding
 import com.padc.moments.mvp.impls.MomentPresenterImpl
 import com.padc.moments.mvp.interfaces.MomentPresenter
 import com.padc.moments.mvp.views.MomentView
 import com.padc.moments.views.viewpods.MomentViewPod
-import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.padc.moments.activities.CommentActivity
 import com.padc.moments.activities.FullSizeImageActivity
 import com.padc.moments.data.vos.UserVO
@@ -65,11 +62,22 @@ class MomentFragment : Fragment(), MomentView {
         super.onViewCreated(view, savedInstanceState)
         mSharedPreferencesHelper = SharedPreferencesHelper(requireContext())
         isAdmin = mSharedPreferencesHelper.getIsAdmin()
+        childFragmentManager.setFragmentResultListener(PostReportSheet.EDIT_REQUEST, viewLifecycleOwner) { _, data ->
+            val id = data.getString(PostReportSheet.POST_ID)
+            val post = mMomentList.firstOrNull { it.id == id }
+            if (mSharedPreferencesHelper.getIsAdmin() && post != null) {
+                startActivity(NewMomentActivity.editIntent(requireContext(), mType, post))
+            }
+        }
+        childFragmentManager.setFragmentResultListener(PostReportSheet.DELETE_REQUEST, viewLifecycleOwner) { _, data ->
+            val id = data.getString(PostReportSheet.POST_ID)
+            if (isAdmin && !id.isNullOrBlank()) mPresenter.deleteMoment(id, mType)
+        }
         setUpPresenter()
         setUpViewPods()
         setUpListeners()
 
-        onTapCallBoxes()
+        setUpContactHeader()
         mPresenter.getMomentType("all")
         mPresenter.onUIReady(this)
         mPresenter.getMomentsFromUserBookmarked(mPresenter.getUserId())
@@ -80,29 +88,26 @@ class MomentFragment : Fragment(), MomentView {
 
         mFireStore.fetchShowTelegram(
             onSuccess = { info ->
-                if(info.message.isNotEmpty()){
-                    binding.contactContainer.visibility = View.VISIBLE
-                    binding.appTitle.text = info.message
-
-                }
-                mPhoneNo = info.phoneNumber
-                mTelegram = info.telegram
-                mViber = info.viberNumber
-                if (info.bannerImage.isNotEmpty()) {
-                    Glide.with(requireContext())
-                        .load(info.bannerImage)
-                        .into(binding.ivBanner)
-                }
-                if (info.showTelegram){
-                    binding.telegramBox.visibility = View.VISIBLE
-                    binding.viberBox.visibility = View.VISIBLE
+                if (this.view === view) {
+                    if (info.message.isNotBlank()) binding.appTitle.text = info.message
+                    mTelegram = info.telegram
+                    mViber = info.viberNumber
+                    if (info.bannerImage.isNotBlank()) {
+                        binding.bannerContainer.visibility = View.VISIBLE
+                        Glide.with(this)
+                            .load(info.bannerImage)
+                            .into(binding.ivBanner)
+                    }
                 }
             },
             onFailure = {
-                Toast.makeText(requireContext(), "failed to fetch contacts", Toast.LENGTH_SHORT).show()
+                if (this.view === view) {
+                    Toast.makeText(requireContext(), "Failed to fetch contacts", Toast.LENGTH_SHORT).show()
+                }
             }
         )
     }
+
 
     private fun setUpPresenter() {
         mPresenter = ViewModelProvider(this)[MomentPresenterImpl::class.java]
@@ -114,7 +119,7 @@ class MomentFragment : Fragment(), MomentView {
         mViewpod.setDelegate(mPresenter)
     }
 
-    private fun onTapCallBoxes(){
+    private fun setUpContactHeader(){
         binding.appTitle.setOnClickListener {
             val currentTime = System.currentTimeMillis()
             if (currentTime - lastTapTime > resetDelay) {
@@ -130,38 +135,33 @@ class MomentFragment : Fragment(), MomentView {
             }
         }
 
-//        binding.callBox.setOnClickListener {
-//            val phoneIntent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$$mPhoneNo"))
-//            startActivity(phoneIntent)
-//        }
-
-        binding.telegramBox.setOnClickListener {
-            // Replace with your Telegram username
-            val teleIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/$mTelegram"))
-            teleIntent.setPackage("org.telegram.messenger")
-            try {
-                startActivity(teleIntent)
-            } catch (e: ActivityNotFoundException) {
-                Toast.makeText(requireContext(), "Telegram app not found", Toast.LENGTH_SHORT).show()
+        binding.contactContainer.apply {
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+            setContent {
+                HomeContactCard(onTelegram = ::openTelegram, onViber = ::openViber)
             }
         }
-
-        binding.viberBox.setOnClickListener {
-            val viberUri = Uri.parse("viber://contact?number=$mViber")
-            val viberIntent = Intent(Intent.ACTION_VIEW, viberUri)
-            try {
-                startActivity(viberIntent)
-            } catch (e: ActivityNotFoundException) {
-                Toast.makeText(requireContext(), "Viber app not found", Toast.LENGTH_SHORT).show()
-            }
-        }
-
-//        binding.messageBox.setOnClickListener {
-//            val messageIntent = Intent(Intent.ACTION_VIEW, Uri.parse("sms:$mPhoneNo"))
-//            messageIntent.putExtra("sms_body", "Hello")
-//            startActivity(messageIntent)
-//        }
     }
+
+    private fun openTelegram() {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/$mTelegram"))
+            .setPackage("org.telegram.messenger")
+        openContact(intent, "Telegram")
+    }
+
+    private fun openViber() {
+        val uri = Uri.parse("viber://contact").buildUpon().appendQueryParameter("number", mViber).build()
+        openContact(Intent(Intent.ACTION_VIEW, uri), "Viber")
+    }
+
+    private fun openContact(intent: Intent, app: String) {
+        try {
+            startActivity(intent)
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(requireContext(), "$app app not found", Toast.LENGTH_SHORT).show()
+        }
+    }
+
 
     private fun setUpListeners() {
         binding.btnAddMoment.setOnClickListener {
@@ -174,13 +174,15 @@ class MomentFragment : Fragment(), MomentView {
     }
 
     override fun showMoments(momentList: List<MomentVO>) {
-        mMomentList = momentList as ArrayList<MomentVO>
-        for (moment in momentList){
-            val likedList = moment.likedList
-            if (likedList != null) {
-                if (likedList.containsKey(mPresenter.getUserId()))
-                    moment.isLiked = true
-            }
+        if (view == null) return
+        val viewer = mPresenter.getUserId()
+        val saved = mMomentList.filter { it.isBookmarked }.mapTo(mutableSetOf()) { it.id }
+        mBookmarkedMoments.mapTo(saved) { it.id }
+        mMomentList = momentList.mapTo(ArrayList()) { post ->
+            post.copy(
+                isLiked = viewer in post.likedList.orEmpty(),
+                isBookmarked = post.isBookmarked || post.id in saved
+            )
         }
         mViewpod.setNewData(mMomentList, "moment")
     }
@@ -227,20 +229,9 @@ class MomentFragment : Fragment(), MomentView {
         startActivity(CommentActivity.newIntent(requireActivity(),momentId,mType,))
     }
 
-    override fun getMomentIsLiked(id : String, likes : Map<String,String>, isLike : Boolean) {
-        for (moment in mMomentList) {
-            if (id == moment.id) {
-                if (isLike) {
-                    moment.isLiked = true
-                    mPresenter.addLikedToMoment(id,likes,mType)
-                    break
-                } else {
-                    moment.isLiked = false
-                    mPresenter.deleteLikedToMoment(id,likes,mType)
-                    break
-                }
-            }
-        }
+    override fun getMomentIsLiked(id: String, likes: Map<String, String>, isLike: Boolean) {
+        if (isLike) mPresenter.addLikedToMoment(id, likes, mType)
+        else mPresenter.deleteLikedToMoment(id, likes, mType)
     }
 
     override fun getMomentIsBookmarked(id: String, isBookmarked: Boolean) {
@@ -276,49 +267,15 @@ class MomentFragment : Fragment(), MomentView {
     }
 
     override fun showOptionDialogBox(momentId: String, momentOwnerUserId: String) {
-        val dialogBinding = BottomSheetDialogMomentOptionBinding.inflate(layoutInflater)
-        val dialog = BottomSheetDialog(requireContext())
-        dialog.setContentView(dialogBinding.root)
-        dialog.setCancelable(true)
-
-        // Show report button (for simulation report to admin)
-        dialogBinding.btnDeleteMoment.visibility = View.VISIBLE
-        dialogBinding.btnDeleteMoment.setOnClickListener {
-            val dialogReportBox =
-                MaterialAlertDialogBuilder(requireActivity(), R.style.RoundedAlertDialog)
-                    .setTitle("Report Moment")
-                    .setMessage("Do you want to report this moment to admin?")
-                    .setCancelable(false)
-                    .setPositiveButton("Report") { reportDialog, _ ->
-                        // --- Simulation process ---
-                        Log.i("ReportMoment", "MomentId: $momentId, OwnerId: $momentOwnerUserId")
-                        Toast.makeText(requireContext(), "Report submitted to admin!", Toast.LENGTH_SHORT).show()
-                        if(isAdmin){
-                            mPresenter.deleteMoment(momentId,"all")
-                        }
-                        // Example: call presenter (if needed)
-                        // mPresenter.reportMoment(momentId, momentOwnerUserId, "spam")
-
-                        reportDialog?.dismiss()
-                        dialog.dismiss()
-                    }
-                    .setNegativeButton("Cancel") { reportDialog, _ ->
-                        reportDialog?.dismiss()
-                    }
-                    .create()
-            dialogReportBox.show()
-        }
-
-        dialog.show()
+        PostReportSheet.open(childFragmentManager, momentId, mType, isAdmin)
     }
-
 
     override fun showDeleteSuccessfulMessage(successfulMessage: String) {
         Toast.makeText(requireActivity(), successfulMessage, Toast.LENGTH_SHORT).show()
     }
 
     override fun showError(error: String) {
-        Toast.makeText(requireActivity(), error, Toast.LENGTH_SHORT).show()
+        context?.let { Toast.makeText(it, error, Toast.LENGTH_SHORT).show() }
     }
 
 }

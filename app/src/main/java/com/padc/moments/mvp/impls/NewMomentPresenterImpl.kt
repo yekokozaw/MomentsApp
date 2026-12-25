@@ -1,19 +1,17 @@
 package com.padc.moments.mvp.impls
 
 import android.graphics.Bitmap
+import androidx.lifecycle.MutableLiveData
+import com.padc.moments.data.vos.PostEdit
+import com.padc.moments.mvp.interfaces.PostSaveState
 import android.util.Log
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModel
-import com.padc.moments.data.models.AuthenticationModel
-import com.padc.moments.data.models.AuthenticationModelImpl
 import com.padc.moments.data.models.MomentModel
 import com.padc.moments.data.models.MomentModelImpl
 import com.padc.moments.data.models.UserModel
 import com.padc.moments.data.models.UserModelImpl
 import com.padc.moments.data.vos.MomentVO
-import com.padc.moments.data.vos.fcm.Data
-import com.padc.moments.data.vos.fcm.DataX
-import com.padc.moments.data.vos.fcm.FCMBody
 import com.padc.moments.mvp.interfaces.NewMomentPresenter
 import com.padc.moments.mvp.views.NewMomentView
 import com.padc.moments.network.storage.getAccessToken
@@ -24,7 +22,6 @@ class NewMomentPresenterImpl: NewMomentPresenter , ViewModel() {
     private var mView:NewMomentView? = null
     private var tokens : List<String> = listOf()
     private var momentType : String = ""
-    override var mAuthModel: AuthenticationModel = AuthenticationModelImpl
     override var mMomentModel: MomentModel = MomentModelImpl
     override var mUserModel: UserModel = UserModelImpl
 
@@ -57,24 +54,8 @@ class NewMomentPresenterImpl: NewMomentPresenter , ViewModel() {
 
     override fun onTapCreateButton(moment:MomentVO,title: String,body: String,grade : String) {
         val topicGrade = getTokenByGroupType(grade)
-//        val dataFCM = Data(
-//            title = title,
-//            body = body,
-//            chat_type = "",
-//            chat_id = "",
-//            data = DataX()
-//        )
-//        val fcmBody = FCMBody(tokens.toList().distinct(),dataFCM)
         mMomentModel.createMoment(moment, grade = momentType)
         mView?.finishFragment(topicGrade)
-//            mUserModel.sendFCMNotification(
-//                fcmBody,
-//                onSuccess = {
-//                    mView?.finishFragment()
-//                }, onFailure = {
-//                    mView?.showError(it)
-//                })
-//        }
     }
 
     private fun getTokenByGroupType(grade : String): String {
@@ -90,23 +71,49 @@ class NewMomentPresenterImpl: NewMomentPresenter , ViewModel() {
         }
     }
 
+    private val photos = mutableListOf<String>()
+    private var initialized = false
+    override val saveState = MutableLiveData(PostSaveState.READY)
+
+    override fun initializePhotos(urls: List<String>) {
+        if (initialized) return
+        initialized = true
+        photos.addAll(urls)
+    }
+
+    override fun removePhoto(index: Int) {
+        photos.removeAt(index)
+    }
+
+    override fun saveEdit(edit: PostEdit, caption: String) {
+        if (uploading || saveState.value == PostSaveState.SAVING) return
+        val changes = edit.changes(caption, photos)
+        if (changes.isEmpty() || (caption.isBlank() && photos.isEmpty())) return
+        saveState.value = PostSaveState.SAVING
+        mMomentModel.updatePost(momentType, edit, changes)
+            .addOnSuccessListener { saved ->
+                saveState.value = if (saved) PostSaveState.SAVED else PostSaveState.CONFLICT
+            }
+            .addOnFailureListener { saveState.value = PostSaveState.FAILED }
+    }
+
+    override val uploadedPhotos: List<String> get() = photos
+    override var uploading = false
+        private set
+
     override fun createMomentImages(bitmap: Bitmap) {
+        uploading = true
         mMomentModel.updateAndUploadMomentImage(
             bitmap,
             onSuccess = {
+                photos.add(it)
+                uploading = false
                 mView?.imageReady(true)
             }, onFailure = {
-                mView?.showError(it)
+                uploading = false
+                mView?.imageReady(false)
             }
         )
-    }
-
-    override fun getMomentImages() : String {
-        return mMomentModel.getMomentImages()
-    }
-
-    override fun clearMomentImages() {
-        mMomentModel.clearMomentImages()
     }
 
     override fun getTokenByGroup(
@@ -120,7 +127,5 @@ class NewMomentPresenterImpl: NewMomentPresenter , ViewModel() {
             })
     }
 
-    override fun getUserId(): String {
-        return mAuthModel.getUserIdFromDb()
-    }
+
 }

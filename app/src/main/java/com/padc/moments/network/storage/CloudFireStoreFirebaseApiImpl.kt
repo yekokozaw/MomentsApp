@@ -1,5 +1,7 @@
 package com.padc.moments.network.storage
 
+import com.padc.moments.data.vos.PostEdit
+
 import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.net.Uri
@@ -7,11 +9,11 @@ import android.util.Log
 import com.padc.moments.data.vos.MomentVO
 import com.padc.moments.data.vos.UserVO
 import com.google.android.gms.tasks.Task
+import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.storage.FirebaseStorage
-import com.padc.moments.data.vos.BookVo
 import com.padc.moments.data.vos.CommentVO
 import com.padc.moments.data.vos.ContactVo
 import java.io.ByteArrayOutputStream
@@ -23,8 +25,7 @@ object CloudFireStoreFirebaseApiImpl : CloudFireStoreFirebaseApi {
     private var database: FirebaseFirestore = Firebase.firestore
     private val storageRef = FirebaseStorage.getInstance().reference
 
-    // General
-    private var mMomentImages: String = ""
+
 
     override fun addUser(user: UserVO) {
         val userMap = hashMapOf(
@@ -216,6 +217,18 @@ object CloudFireStoreFirebaseApiImpl : CloudFireStoreFirebaseApi {
             }
     }
 
+    override fun updatePost(feed: String, edit: PostEdit, changes: Map<String, String>): Task<Boolean> {
+        val post = database.collection(feed).document(edit.postId)
+        return database.runTransaction { transaction ->
+            val current = transaction.get(post)
+            if (!edit.matches(current.getString("caption"), current.getString("image_url"))) {
+                return@runTransaction false
+            }
+            transaction.update(post, changes)
+            true
+        }
+    }
+
     override fun createMoment(moment: MomentVO,grade : String) {
         val userMap = hashMapOf(
             "id" to moment.id,
@@ -257,22 +270,14 @@ object CloudFireStoreFirebaseApiImpl : CloudFireStoreFirebaseApi {
     override fun updateAndUploadMomentImage(bitmap: Bitmap, onSuccess: (String) -> Unit, onFailure: (String) -> Unit) {
         val urlTask = changeBitmapToUrlString(bitmap)
 
-        urlTask.addOnCompleteListener {
-            val imageUrl = it.result?.toString()
-            mMomentImages += "$imageUrl,"
-            onSuccess("Image uploaded")
+        urlTask.addOnSuccessListener { imageUrl ->
+            onSuccess(imageUrl.toString())
         }.addOnFailureListener {
             onFailure(it.message.toString())
         }
     }
 
-    override fun getMomentImages(): String {
-        return mMomentImages
-    }
 
-    override fun clearMomentImages() {
-        mMomentImages = ""
-    }
 
     override fun getMoments(
         momentType : String,
@@ -308,7 +313,7 @@ object CloudFireStoreFirebaseApiImpl : CloudFireStoreFirebaseApi {
                             imageUrl,
                             likedList,
                             likes,
-                            isBookmarked,
+                            isBookmarked = isBookmarked,
                             commentCount = commentSize.toInt()
                         )
                         momentList.add(moment)
@@ -350,7 +355,7 @@ object CloudFireStoreFirebaseApiImpl : CloudFireStoreFirebaseApi {
                         imageUrl,
                         likedList,
                         likes,
-                        isBookmarked,
+                        isBookmarked = isBookmarked,
                         commentCount = commentSize.toInt()
                     )
                     onSuccess(moment)
@@ -358,77 +363,6 @@ object CloudFireStoreFirebaseApiImpl : CloudFireStoreFirebaseApi {
 
             }
 
-    }
-
-    override fun createContact(scannerId: String, qrExporterId: String, contact: UserVO) {
-        val userMap = hashMapOf(
-            "id" to contact.userId,
-            "name" to contact.userName,
-            "phone_number" to contact.phoneNumber,
-            "email" to contact.email,
-            "password" to contact.password,
-            "birth_date" to contact.birthDate,
-            "gender" to contact.gender,
-            "qr_code" to contact.userId,
-            "image_url" to contact.imageUrl,
-            "fcm_key" to contact.fcmKey
-        )
-
-        database.collection("users")
-            .document(scannerId)
-            .collection("contacts")
-            .document(qrExporterId)
-            .set(userMap)
-            .addOnSuccessListener {
-                Log.i("FirebaseCall", "Successfully Added")
-            }.addOnFailureListener {
-                Log.i("FirebaseCall", "Failed Added")
-            }
-    }
-
-    override fun getContacts(
-        scannerId: String,
-        onSuccess: (users: List<UserVO>) -> Unit,
-        onFailure: (String) -> Unit
-    ) {
-        database.collection("users")
-            .document(scannerId)
-            .collection("contacts")
-            .addSnapshotListener { value, error ->
-                error?.let {
-                    onFailure(it.localizedMessage ?: "Check Internet Connection")
-                } ?: run {
-                    val userList: MutableList<UserVO> = arrayListOf()
-                    val documentList = value?.documents ?: arrayListOf()
-                    for (document in documentList) {
-                        val data = document.data
-                        val id = data?.get("id") as String
-                        val name = data["name"] as String
-                        val phoneNumber = data["phone_number"] as String
-                        val email = data["email"] as String
-                        val password = data["password"] as String
-                        val birthDate = data["birth_date"] as String
-                        val gender = data["gender"] as String
-                        val qrCode = data["qr_code"] as String
-                        val imageUrl = data["image_url"] as String
-                        val fcmKey = data["fcm_key"].toString()
-                        val user = UserVO(
-                            id,
-                            name,
-                            phoneNumber,
-                            email,
-                            password,
-                            birthDate,
-                            gender,
-                            qrCode,
-                            imageUrl,
-                            fcmKey
-                        )
-                        userList.add(user)
-                    }
-                    onSuccess(userList)
-                }
-            }
     }
 
     override fun getTokenByGroup(
@@ -452,16 +386,14 @@ object CloudFireStoreFirebaseApiImpl : CloudFireStoreFirebaseApi {
             }
     }
 
-    override fun addLikedToMoment(momentId: String,likes : Map<String, String>,grade: String) {
-        database.collection(grade)
-            .document(momentId)
-    .update("Liked",likes)
-    .addOnSuccessListener {
-        Log.d("success","Successful Add")
-    }.addOnFailureListener {
-        Log.d("addLike","Failure")
+    override fun setMomentLike(momentId: String, grade: String, userId: String, userName: String, liked: Boolean, onFailure: (String) -> Unit) {
+        // Firestore emits local snapshots immediately and rolls them back on rejection.
+        // Update one map entry so concurrent reactions from other readers survive.
+        val field = com.google.firebase.firestore.FieldPath.of("Liked", userId)
+        val value: Any = if (liked) userName else com.google.firebase.firestore.FieldValue.delete()
+        database.collection(grade).document(momentId).update(field, value)
+            .addOnFailureListener { onFailure("Could not update your like. Please try again.") }
     }
-}
 
     override fun getCommentFromMoment(
         momentId: String,
@@ -479,20 +411,22 @@ object CloudFireStoreFirebaseApiImpl : CloudFireStoreFirebaseApi {
                     val commentList : MutableList<CommentVO> = arrayListOf()
                     val documentList = value?.documents ?: arrayListOf()
                     for (document in documentList){
-                        val data = document.data
-                        val userName = data?.get("userName") as String
-                        val userProfile = data["userProfileImage"] as String
-                        val comment = data["comment"] as String
-                        val timeStamp = data["timestamp"] as Long
+                        val data = document.data ?: continue
+                        val userName = data["userName"] as? String ?: "Anonymous"
+                        val userProfile = data["userProfileImage"] as? String ?: ""
+                        val comment = data["comment"] as? String ?: continue
+                        val timeStamp = (data["timestamp"] as? Number)?.toLong()
+                            ?: document.id.toLongOrNull() ?: 0L
                         val commentData =  CommentVO(
                             userName,
                             timeStamp,
                             userProfile,
-                            comment
+                            comment,
+                            documentId = document.id
                         )
                         commentList.add(commentData)
                     }
-                    onSuccess(commentList)
+                    onSuccess(commentList.sortedBy { it.timestamp })
                 }
             }
     }
@@ -504,26 +438,34 @@ object CloudFireStoreFirebaseApiImpl : CloudFireStoreFirebaseApi {
         onSuccess: (String) -> Unit,
         onFailure: (String) -> Unit
     ) {
-        database.collection(momentType)
-            .document(momentId)
-            .collection("Comments")
-            .document(comment.timestamp.toString())
-            .set(comment)
-            .addOnSuccessListener {
-                onSuccess("Done")
-            }
-            .addOnFailureListener {
-                onFailure("Failure")
-            }
+        val post = database.collection(momentType).document(momentId)
+        val ref = post.collection("Comments").document()
+        database.runBatch { batch ->
+            batch.set(ref, comment)
+            batch.update(post, "comment_size", FieldValue.increment(1L))
+        }.addOnSuccessListener { onSuccess("Done") }
+            .addOnFailureListener { onFailure("Could not add comment") }
     }
 
-    override fun updateCommentToMoment(momentId: String, momentType: String,commentSize : Int) {
-        database.collection(momentType)
-            .document(momentId)
-            .update("comment_size",commentSize)
-            .addOnSuccessListener {
-                Log.d("success","Successful comment count")
+    override fun deleteComment(
+        momentId: String,
+        momentType: String,
+        commentId: String,
+        onSuccess: () -> Unit,
+        onFailure: () -> Unit
+    ) {
+        val post = database.collection(momentType).document(momentId)
+        val ref = post.collection("Comments").document(commentId)
+        database.runTransaction { transaction ->
+            // Another admin may already have removed this comment.
+            if (transaction.get(ref).exists()) {
+                val count = transaction.get(post).getLong("comment_size") ?: 0L
+                transaction.delete(ref)
+                transaction.update(post, "comment_size", (count - 1L).coerceAtLeast(0L))
             }
+            Unit
+        }.addOnSuccessListener { onSuccess() }
+            .addOnFailureListener { onFailure() }
     }
 
     override fun addMomentToUserBookmarked(currentUserId: String, moment: MomentVO) {
@@ -568,91 +510,6 @@ object CloudFireStoreFirebaseApiImpl : CloudFireStoreFirebaseApi {
         onFailure: (String) -> Unit
     ) {
         onSuccess(listOf())
-    }
-
-    override fun uploadPdfFile(
-        id: String,
-        title: String,
-        fileUri: Uri,
-        onSuccess: (String) -> Unit,
-        onFailure: (String) -> Unit
-    ) {
-        val pdfRef = storageRef.child("pdf/$title${UUID.randomUUID()}")
-
-        pdfRef.putFile(fileUri).addOnSuccessListener {
-            val urlTask = it.task.continueWithTask {
-                return@continueWithTask pdfRef.downloadUrl
-            }
-
-            urlTask.addOnCompleteListener {
-                val userMap = hashMapOf(
-                    "id" to id,
-                    "title" to title,
-                    "file_url" to urlTask.result.toString()
-                )
-                database.collection("books")
-                    .document(id)
-                    .set(userMap)
-                    .addOnSuccessListener {
-                        onSuccess("$it")
-                    }
-                    .addOnFailureListener {
-                        onFailure("Sorry,${it.localizedMessage}")
-                    }
-            }
-        }.addOnFailureListener {
-            onFailure(it.localizedMessage ?: "Pdf upload fail")
-        }
-    }
-
-    override fun getPdfBooks(
-        onSuccess: (books: List<BookVo>) -> Unit,
-        onFailure: (String) -> Unit
-    ) {
-        database.collection("books")
-            .addSnapshotListener { value, error ->
-                error?.let {
-                    onFailure(it.localizedMessage ?: "Check Internet Connection")
-                } ?: run {
-                    val bookList : MutableList<BookVo> = arrayListOf()
-                    val documentList = value?.documents ?: arrayListOf()
-                    for (document in documentList){
-                        val data = document.data
-                        val bookId = data?.get("id") as? String ?: ""
-                        val bookTitle = data?.get("title") as? String ?: ""
-                        val fileUrl = data?.get("file_url") as? String ?: "file is null"
-                        val book = BookVo(
-                            bookId = bookId,
-                            bookTitle = bookTitle,
-                            fileUrl = fileUrl,
-                        )
-                        bookList.add(book)
-                    }
-                    onSuccess(bookList)
-                }
-            }
-    }
-
-    override fun deleteBook(
-        bookId: String,
-        pdfFilePath: String,
-        onSuccess: (String) -> Unit,
-        onFailure: (String) -> Unit
-    ) {
-        database.collection("books")
-            .document(bookId)
-            .delete()
-            .addOnSuccessListener {
-                storageRef.child(pdfFilePath).delete().addOnSuccessListener {
-                    onSuccess("File successfully deleted")
-                }
-                    .addOnFailureListener {
-                        onFailure("Error deleting: $it")
-                    }
-            }
-            .addOnFailureListener {
-                onFailure("Error deleting: $it")
-            }
     }
 
     override fun fetchShowTelegram(

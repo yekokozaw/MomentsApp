@@ -1,8 +1,9 @@
 package com.padc.moments.data.models
 
+import com.padc.moments.data.vos.PostEdit
+import com.google.android.gms.tasks.Task
+
 import android.graphics.Bitmap
-import android.net.Uri
-import com.padc.moments.data.vos.BookVo
 import com.padc.moments.data.vos.CommentVO
 import com.padc.moments.data.vos.MomentVO
 import com.padc.moments.network.storage.CloudFireStoreFirebaseApiImpl
@@ -12,6 +13,9 @@ import java.io.File
 object MomentModelImpl : MomentModel {
 
     override var mFirebaseApi: CloudFireStoreFirebaseApi = CloudFireStoreFirebaseApiImpl
+
+    override fun updatePost(feed: String, edit: PostEdit, changes: Map<String, String>): Task<Boolean>
+        = mFirebaseApi.updatePost(feed, edit, changes)
 
     override fun createMoment(moment: MomentVO,grade : String) {
         mFirebaseApi.createMoment(moment,grade)
@@ -40,8 +44,14 @@ object MomentModelImpl : MomentModel {
         mFirebaseApi.addCommentToMoment(momentId, comment,momentType, onSuccess, onFailure)
     }
 
-    override fun updateCommentToMoment(momentId: String, momentType: String,commentSize : Int) {
-        mFirebaseApi.updateCommentToMoment(momentId,momentType,commentSize)
+    override fun deleteComment(
+        momentId: String,
+        momentType: String,
+        commentId: String,
+        onSuccess: () -> Unit,
+        onFailure: () -> Unit
+    ) {
+        mFirebaseApi.deleteComment(momentId, momentType, commentId, onSuccess, onFailure)
     }
 
     override fun getCommentFromMoment(
@@ -53,13 +63,7 @@ object MomentModelImpl : MomentModel {
         mFirebaseApi.getCommentFromMoment(momentId,momentType,onSuccess,onFailure)
     }
 
-    override fun getMomentImages(): String {
-        return mFirebaseApi.getMomentImages()
-    }
 
-    override fun clearMomentImages() {
-        mFirebaseApi.clearMomentImages()
-    }
 
     override fun getMoments(
         type : String,
@@ -79,8 +83,8 @@ object MomentModelImpl : MomentModel {
     }
 
 
-    override fun addLikedToMoment(momentId: String,likes : Map<String, String>,grade: String) {
-        mFirebaseApi.addLikedToMoment(momentId,likes,grade)
+    override fun setMomentLike(momentId: String, grade: String, userId: String, userName: String, liked: Boolean, onFailure: (String) -> Unit) {
+        mFirebaseApi.setMomentLike(momentId, grade, userId, userName, liked, onFailure)
     }
 
     override fun addMomentToUserBookmarked(currentUserId: String, moment: MomentVO) {
@@ -99,40 +103,4 @@ object MomentModelImpl : MomentModel {
         mFirebaseApi.getMomentsFromUserBookmarked(currentUserId, onSuccess, onFailure)
     }
 
-    override fun getPdfBooks(
-        onSuccess: (books: List<BookVo>) -> Unit,
-        onFailure: (String) -> Unit
-    ) {
-        mFirebaseApi.getPdfBooks(onSuccess,onFailure)
-    }
-
-    override fun uploadPdfFile(
-        id: String,
-        title: String,
-        fileUri: Uri,
-        onSuccess: (String) -> Unit,
-        onFailure: (String) -> Unit
-    ) {
-        mFirebaseApi.uploadPdfFile(
-            id = id,
-            title,
-            fileUri = fileUri,
-            onSuccess,
-            onFailure
-        )
-    }
-
-    override fun deleteBook(
-        bookId: String,
-        pdfFilePath: String,
-        onSuccess: (String) -> Unit,
-        onFailure: (String) -> Unit
-    ) {
-        mFirebaseApi.deleteBook(
-            bookId,
-            pdfFilePath,
-            onSuccess,
-            onFailure
-        )
-    }
 }

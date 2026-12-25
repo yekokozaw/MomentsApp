@@ -11,10 +11,10 @@ android {
 
     defaultConfig {
         applicationId "com.padc.moments"
-        minSdk 23
+        minSdk 24
         targetSdk 35
-        versionCode 8
-        versionName "1.7"
+        versionCode 9
+        versionName "1.8"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -40,12 +40,16 @@ android {
         jvmTarget = '1.8'
     }
 
+    composeOptions { kotlinCompilerExtensionVersion '1.5.1' }
     buildFeatures {
+        compose true
         viewBinding true
     }
 }
 
 dependencies {
+    implementation 'com.google.android.play:review:2.0.2'
+    implementation 'androidx.compose.material:material:1.5.0'
 
     implementation 'androidx.core:core-ktx:1.8.0'
     implementation 'androidx.appcompat:appcompat:1.4.1'

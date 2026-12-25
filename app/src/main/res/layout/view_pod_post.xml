@@ -7,7 +7,6 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvMoment"
         android:layout_width="match_parent"
-        tools:listitem="@layout/view_holder_moment_list"
         tools:itemCount="3"
         android:layout_height="wrap_content"/>
 

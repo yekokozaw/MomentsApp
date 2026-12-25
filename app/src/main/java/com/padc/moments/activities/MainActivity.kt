@@ -1,6 +1,7 @@
 package com.padc.moments.activities
 
 import android.Manifest
+import androidx.compose.runtime.mutableStateOf
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -17,18 +18,16 @@ import androidx.fragment.app.Fragment
 import com.google.android.material.snackbar.Snackbar
 import com.padc.moments.R
 import com.padc.moments.databinding.ActivityMainBinding
+import com.padc.moments.utils.AppReview
 import com.padc.moments.fragments.MomentFragment
 import com.padc.moments.fragments.SettingFragment
-import com.padc.moments.data.models.AuthenticationModel
-import com.padc.moments.data.models.AuthenticationModelImpl
+import com.padc.moments.fragments.PenaltyFragment
 import com.padc.moments.network.storage.subscribeToTopic
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding:ActivityMainBinding
-    private val mAuthModel : AuthenticationModel = AuthenticationModelImpl
     private var isNetworkConnected = false
-    private var mUserId = ""
     companion object {
         fun newIntent(context: Context): Intent {
             return Intent(context, MainActivity::class.java)
@@ -52,38 +51,38 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        if (savedInstanceState == null) AppReview(this).recordLaunch()
         checkNetwork()
         setUpBottomNavigationView()
         checkAndRequestNotificationPermission()
-        mUserId = mAuthModel.getUserIdFromDb()
         subscribeToTopic("bat365")
     }
 
     private fun setUpBottomNavigationView() {
-        switchFragment(MomentFragment())
+        val fragments = supportFragmentManager
+        val current = fragments.findFragmentById(R.id.fragmentContainer)
+        val selected = mutableStateOf(when (current) {
+            is SettingFragment -> CommunityTab.SETTINGS
+            is PenaltyFragment -> CommunityTab.PLAY
+            else -> CommunityTab.HOME
+        })
+        if (current == null) switchFragment(MomentFragment())
 
-        binding.bottomNavigationView.setOnItemSelectedListener {
-            when(it.itemId) {
-                R.id.nvgMoment -> {
-                    switchFragment(MomentFragment())
-                    true
+        binding.bottomNavigationView.setContent {
+            CommunityNavigation(selected.value) { tab ->
+                if (!fragments.isStateSaved && tab != selected.value) {
+                    val screen = when (tab) {
+                        CommunityTab.HOME -> MomentFragment()
+                        CommunityTab.PLAY -> PenaltyFragment()
+                        CommunityTab.SETTINGS -> SettingFragment()
+                    }
+                    switchFragment(screen)
+                    selected.value = tab
                 }
-//                R.id.nvgChat -> {
-//                    switchFragment(ClassFragment.newInstance(mUserId))
-//                    true
-//                }
-//                R.id.nvgMe -> {
-//                    switchFragment(ProfileFragment())
-//                    true
-//                }
-                R.id.nvgSetting -> {
-                    switchFragment(SettingFragment())
-                    true
-                }
-                else -> false
             }
         }
     }
+
 
     @RequiresApi(Build.VERSION_CODES.N)
     private fun checkNetwork(){

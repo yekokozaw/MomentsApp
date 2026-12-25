@@ -1,9 +1,9 @@
 package com.padc.moments.mvp.impls
 
 import androidx.lifecycle.LifecycleOwner
-import androidx.lifecycle.ViewModel
-import com.padc.moments.data.models.AuthenticationModel
-import com.padc.moments.data.models.AuthenticationModelImpl
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import com.padc.moments.utils.SharedPreferencesHelper
 import com.padc.moments.data.models.MomentModel
 import com.padc.moments.data.models.MomentModelImpl
 import com.padc.moments.data.models.UserModel
@@ -12,14 +12,13 @@ import com.padc.moments.data.vos.MomentVO
 import com.padc.moments.mvp.interfaces.MomentPresenter
 import com.padc.moments.mvp.views.MomentView
 
-class MomentPresenterImpl : MomentPresenter , ViewModel() {
+class MomentPresenterImpl(application: Application) : AndroidViewModel(application), MomentPresenter {
 
     private var mView:MomentView? = null
     private var userName : String = ""
     private var momentType : String = ""
     private val mMomentModel:MomentModel = MomentModelImpl
     private val mUserModel : UserModel = UserModelImpl
-    private val mAuthModel:AuthenticationModel = AuthenticationModelImpl
     override fun initPresenter(view: MomentView) {
         mView = view
     }
@@ -81,18 +80,25 @@ class MomentPresenterImpl : MomentPresenter , ViewModel() {
         )
     }
 
-    override fun getUserId(): String {
-        return "null"
+    private val feedUserId by lazy {
+        SharedPreferencesHelper(getApplication<Application>()).feedIdentity()
     }
 
-    override fun addLikedToMoment(momentId: String,likes : Map<String, String>,grade: String) {
-        val likeList = likes + Pair(getUserId(),userName)
-        mMomentModel.addLikedToMoment(momentId = momentId, likeList,grade)
+    override fun getUserId(): String = feedUserId
+
+    override fun addLikedToMoment(momentId: String, likes: Map<String, String>, grade: String) {
+        updateLike(momentId, grade, true)
+    }
+
+    private fun updateLike(momentId: String, grade: String, liked: Boolean) {
+        mMomentModel.setMomentLike(momentId, grade, feedUserId, userName, liked) { message ->
+            mView?.showError(message)
+        }
     }
 
     override fun getUserData() {
         mUserModel.getSpecificUser(
-            mAuthModel.getUserIdFromDb(),
+            feedUserId,
             onSuccess = {
                 userName = it.userName
                 mView?.getUserData(it)
@@ -102,9 +108,8 @@ class MomentPresenterImpl : MomentPresenter , ViewModel() {
             })
     }
 
-    override fun deleteLikedToMoment(momentId: String, likes: Map<String, String>,grade: String) {
-        val likeList = likes - getUserId()
-        mMomentModel.addLikedToMoment(momentId = momentId, likeList,grade)
+    override fun deleteLikedToMoment(momentId: String, likes: Map<String, String>, grade: String) {
+        updateLike(momentId, grade, false)
     }
 
     override fun addMomentToUserBookmarked(currentUserId: String, moment: MomentVO) {

@@ -17,18 +17,32 @@
         app:cardCornerRadius="21dp"
         app:cardElevation="2dp">
 
-        <ImageView
-            android:id="@+id/ivUserProfile"
+        <TextView
+            android:id="@+id/commentAvatar"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:scaleType="centerCrop"
-            android:src="@drawable/my_profile" />
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:includeFontPadding="false"
+            android:textSize="25dp" />
 
     </com.google.android.material.card.MaterialCardView>
+
+    <ImageButton
+        android:id="@+id/deleteComment"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_alignParentEnd="true"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/delete_comment"
+        android:visibility="gone"
+        app:srcCompat="@drawable/ic_delete_comment"
+        app:tint="@color/colorRed" />
 
     <!-- COMMENT BUBBLE -->
     <LinearLayout
         android:id="@+id/llComment"
+        android:layout_toStartOf="@id/deleteComment"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
@@ -48,7 +62,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/noto_sans_bold"
             android:text="Ye Ko Zaw"
-            android:textColor="#111111"
+            android:textColor="@color/community_ink"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -60,7 +74,7 @@
             android:layout_marginTop="4dp"
             android:lineSpacingExtra="1dp"
             android:text="Hello everyone 👋"
-            android:textColor="#444444"
+            android:textColor="@color/community_ink"
             android:textSize="14sp" />
 
     </LinearLayout>
@@ -75,7 +89,7 @@
         android:layout_marginTop="4dp"
         android:layout_toEndOf="@id/mtcImage"
         android:text="2 hr"
-        android:textColor="#CCCCCC"
+        android:textColor="@color/community_muted"
         android:textSize="11sp" />
 
 </RelativeLayout>

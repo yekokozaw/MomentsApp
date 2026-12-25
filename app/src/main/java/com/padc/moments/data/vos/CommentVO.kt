@@ -1,6 +1,6 @@
 package com.padc.moments.data.vos
 
-import java.sql.Timestamp
+import com.google.firebase.firestore.Exclude
 
 data class CommentVO(
     var userName : String = "",
@@ -9,5 +9,7 @@ data class CommentVO(
 
     var userProfileImage:String = "",
 
-    var comment : String = ""
+    var comment : String = "",
+
+    @get:Exclude val documentId: String = ""
 )
